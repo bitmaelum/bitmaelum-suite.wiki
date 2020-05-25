@@ -7,6 +7,7 @@
             9A6E493390DA308F5A082E4DC4ABA11BC0B4C0829BB3DCE222897E8B3CCE3A/                 # Remainder of the sha256 hash of the email address
                 .pubkey                                                                     # Public key for this account.                                                                          
                 inbox/                                                                      # mail directories
+                    .info.json                                                              # Information about the mailbox. Like description and quota
                     9fe27f14-a30b-46c9-9303-060dbcbae92d/                                   # directory per email, consisting of email ID
                         header.json                                                         # header file of email (TODO: Do we need this in our email?)
                         catalog.json                                                        # encrypted catalog.json file (see below)
