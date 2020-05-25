@@ -1,6 +1,8 @@
 # Structures
 
 ## Mail database
+
+The system is pluggable. We have a single interface which we can implement a whole file storage system. This means it would be fairly simple to change from a file-system to a database-storage system (or hybrid) instead.
  
     .maildb/
         1d/                                                                                 # first two chars of the sha256 hash of the email address
