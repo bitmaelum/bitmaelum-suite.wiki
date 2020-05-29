@@ -28,6 +28,7 @@ Good:
     jay@my-organisation!
 
 Bad:
+
     fo!
     fo_bar!
     !kadfs
