@@ -12,7 +12,7 @@ Like domain-names, it's possible to have organizations to which users belong. Th
 
 Users and organization names should be [a-z0-9\-\.], case insensitive. Users have a minimum of 3 chars. Organisations have a minimum of 2 chars.
 
-All chars are ascii-7 encoded (only one byte per char is used). This means that we do not accept non-ascii chars (like emoticons, umlauts, accents, etc) (Why not? Would this make things easier for users? How does email do this?)
+All chars are ASCII-7 encoded (only one byte per char is used). This means that we do not accept non-ascii chars (like emoticons, umlauts, accents, etc) (Why not? Would this make things easier for users? How does email do this?)
 
 Current regular expression to validate mailv2 addresses:
 
@@ -35,17 +35,17 @@ Bad:
     [{]]1}}
     
 
-# Should organisations have sub-organisations?
+# Should organizations have sub-organizations?
 
 for instance:
 
-  john!finance.acmecorp
+  john@finance.acmecorp!
   
   
 # Catchall?
-Catchall is not possible anymore, as every address must be identified. (it's possible to have different mailservers for different users)
+The catchall is not possible anymore, as every address must be identified. (it's possible to have different message servers for different users)
 
-It might be possible to send email to a generic address:
+It might be possible to send a message to a generic address:
 
 	@acmecorp!
 	
@@ -103,5 +103,6 @@ TODO: Could an account be created called `not-a-spam@my-corporate-bank!` and sen
 
 
 
-
+# Setting up webhooks
+It should be fairly easy to setup webhooks based on events on your account. For instance, when a message is received.
 
