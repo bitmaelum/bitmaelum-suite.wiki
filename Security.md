@@ -8,6 +8,8 @@ These are the things we thought about, or that still pose problems:
      - logging into the mailserver to send emails
      - decrypting emails (which are encrypted through its public key)
 
+should we use Ed25519 instead? Thoughts?
+
   - Once a private key is exposed, the following can happen
     - we can write emails on behalf of somebody
     - we can decrypt the catalog-key inside each message-header, which results in:
