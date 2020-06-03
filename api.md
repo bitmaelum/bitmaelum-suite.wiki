@@ -2,6 +2,9 @@
 
         POST    /account/<hash>
             creates a new account (if registration is open)
+
+        GET     /account/<hash>
+            Finger account
     
         GET     /account/<hash>/keys
             retrieves the public keys for this account 
