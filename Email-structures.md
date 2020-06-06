@@ -12,7 +12,7 @@ The system is pluggable. We have a single interface which we can implement a who
                     .info.json                                                              # Information about the mailbox. Like description and quota
                     9fe27f14-a30b-46c9-9303-060dbcbae92d/                                   # directory per email, consisting of email ID
                         header.json                                                         # header file of email (you need to have key/iv for decoding catalog.json.enc)
-                        catalog.json.enc                                                     # encrypted catalog.json file (see below)
+                        catalog.json.enc                                                    # encrypted catalog.json file (see below)
                         34e941f2-5e5f-4855-94a1-73572a5f8f29.enc                            # one or more blocks or files, based on ID from the catalog (encrypted, but not base64 encoded)
                         113c9c21-3319-4026-92d2-57181734410a.enc
                         504a2dfb-1231-4714-a5de-df6d184fbddc.enc
