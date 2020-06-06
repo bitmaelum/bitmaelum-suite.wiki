@@ -8,7 +8,7 @@ These are the things we thought about, or that still pose problems:
      - logging into the mailserver to send emails
      - decrypting emails (which are encrypted through its public key)
 
-should we use Ed25519 instead? Thoughts?
+should we use Ed25519 instead? Thoughts? Theoretically it's possible to use any type of key. We just need to make sure we can differentiate between the different encryptions used. FOr instance, the SSH-RSA tag in front of SSH keys?
 
   - Once a private key is exposed, the following can happen
     - we can write emails on behalf of somebody
@@ -26,9 +26,11 @@ Encryption works the following way:
 - We encrypt the catalog with AES256, with a separate IV and Key
 - We create a message header, with the checksum of the catalog, together with the iv and encrypt this AES also with the public RSA key of the receiver.
 
+It's possible to use different encryption algorithms. Currently, we support rsa+aes256 but others can be used too.
+
 
 # Could we?
- - Private key should have a pass-phrase. Can we force this?
+ - Private key should have a pass-phrase. Can we force this? Theoretically, we can (and do) by encrypting the account key with AES with PBKDF2 key based on the users password.
  - Can we store the private key securely in for instance the OSX keychain for example?
  - Can we decrease the attack surface? When a private key is compromised, we might be able to send/receive emails (provided we also know the actual email address for this private key), but can we somehow make sure we can't decrypt the emails?
  - Could every email be encrypted with a different key (like DH?). How would this work?
