@@ -4,10 +4,10 @@
             creates a new account (if registration is open)
 
         GET     /account/<hash>
-            Finger account
+            PUBLIC: Finger account. Get information about the given account or organization.
     
         GET     /account/<hash>/keys
-            retrieves the public keys for this account 
+            PUBLIC: retrieves the public keys for this account 
 
         GET     /account/<hash>/boxes
             retrieves a list of all mailboxes available
@@ -35,3 +35,9 @@
     
         GET     /account/<hash>/message/<uuid>/attachment/<id>
             retrieve the given attachment of a specific message
+
+
+# TODO:
+
+   mailinglists
+    /mailinglist/<mailinglistid>/enroll
