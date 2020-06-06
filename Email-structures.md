@@ -90,12 +90,12 @@ directly from the mail server.
 
     {
       "from": {
-        "email": "joshua@noxlogic.nl",
+        "email": "joshua!",
         "name": "Joshua Thijssen",
         "organisation": "NoxLogic"
       },
       "to": {
-        "email": "info@seams-cms.com",
+        "email": "info@seams-cms!",
         "name": "Seams-CMS"
       },
       "created_at": "2020-05-25T06:58:28+00:00",
@@ -208,9 +208,10 @@ directly from the mail server.
     to.name                                         Name of the receiver
     
     created_at                                      ISO 8601 date when the message was created
-    thread_id                                       Thread ID (if any)
+    thread_id                                       Thread ID (if any). ThreadID.ParentID
     subject                                         Subject of the message
     labels[]                                        Additional labels (invoice, service, important etc)
+    flags[]                                         Additional flags ()
 
     catalog.blocks[].id                             UUID of the block
     catalog.blocks[].type                           Block name (html, mobile, text)
