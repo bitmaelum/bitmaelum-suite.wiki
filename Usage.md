@@ -7,7 +7,9 @@ Start the mail server and allow to register your account
 
 1. Check your server configuration and make sure everything is ok
 
-2. Run the mail server (ipv4 supported, ipv6, well.. don't know actually):
+2. Obtain a server certificate and key for your given hostname (see [LetsEncrypt](LetsEncrypt) certificates)
+
+3. Run the mail server:
   
          ./mail-server --config server-config.yml
 
@@ -17,7 +19,7 @@ Start the mail server and allow to register your account
 
    This should return global information about your mail server
 
-2. Make sure your mail-server accepts the registration of your email account
+4. Make sure your mail-server accepts the registration of your email account
 
          ./mail-server-config allow-registration <address\!>
 
