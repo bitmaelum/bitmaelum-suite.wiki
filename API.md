@@ -43,13 +43,16 @@ There seems like API calls that we have. All non-public endpoints are called wit
 ## Authentication
 Authentication works via JWT tokens added to the `Authorization` header on each request.
 
-The JWT token is generated as follows:
-  {
-    "Sub": <address hash>
-    "Exp": <expiry time, max 1 hour>
-  }
+      Authorization: Bearer <jwttoken>
 
-And should be signed with RSA256 with your PRIVATE account key. This key much match the public key on the server for the given account.
+The JWT token is generated as follows:
+  
+      {
+         "Sub": <address hash>
+         "Exp": <expiry time, max 1 hour>
+      }
+
+And should be signed with RSA256 with your PRIVATE account key. This key must match the public key on the server for the given account.
 
 
 ## Maybe we should add:
