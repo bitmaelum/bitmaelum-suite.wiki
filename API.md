@@ -1,4 +1,8 @@
 # API calls 
+There seems like API calls that we have. All non-public endpoints are called with authentication (see below).
+
+        GET     /info
+            PUBLIC: information about the server.
 
         POST    /account/<hash>
             creates a new account (if registration is open)
@@ -36,8 +40,20 @@
         GET     /account/<hash>/message/<uuid>/attachment/<id>
             retrieve the given attachment of a specific message
 
+## Authentication
+Authentication works via JWT tokens added to the `Authorization` header on each request.
 
-# TODO:
+The JWT token is generated as follows:
+  {
+    "Sub": <address hash>
+    "Exp": <expiry time, max 1 hour>
+  }
+
+And should be signed with RSA256 with your PRIVATE account key. This key much match the public key on the server for the given account.
+
+
+## Maybe we should add:
 
    mailinglists
-    /mailinglist/<mailinglistid>/enroll
+      /mailinglist/<mailinglistid>/subscribe
+      /mailinglist/<mailinglistid>/unsubscribe
