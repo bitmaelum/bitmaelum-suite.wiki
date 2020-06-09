@@ -57,6 +57,6 @@ And should be signed with RSA256 with your PRIVATE account key. This key must ma
 
 ## Maybe we should add:
 
-   mailinglists
-      /mailinglist/<mailinglistid>/subscribe
-      /mailinglist/<mailinglistid>/unsubscribe
+        mailinglists
+           /mailinglist/<mailinglistid>/subscribe
+           /mailinglist/<mailinglistid>/unsubscribe
