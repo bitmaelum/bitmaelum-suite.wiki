@@ -27,6 +27,7 @@ Start the mail server and allow to register your account
 
          ./mail-server-config allow-registration <address@organisation\!>
 
+   This will result in a token which you need to use when registering your account locally.
 
 ## On your local computer
 
