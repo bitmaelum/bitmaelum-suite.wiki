@@ -22,22 +22,22 @@ There seems like API calls that we have. All non-public endpoints are called wit
         GET     /account/<hash>/box/<box>?flags=unseen
             retrieves a (paginated) list of mail uuids and flags for this box, where the flag "unseen" has been set.
 
-        POST    /account/<hash>/message/<uuid>/flag/<flag>
+        POST    /account/<hash>/message/box/<box>/<uuid>/flag/<flag>
             Set flag for this specific message
 
-        DELETE  /account/<hash>/message/<uuid>/flag/<flag>
+        DELETE  /account/<hash>/message/box/<box>/<uuid>/flag/<flag>
             Unset flag for this specific message
     
-        GET     /account/<hash>/message/<uuid>/header
+        GET     /account/<hash>/message/box/<box>/<uuid>/header
             retrieve the header of a specific message
 
-        GET     /account/<hash>/message/<uuid>/catalog    
+        GET     /account/<hash>/message/box/<box>/<uuid>/catalog    
             retrieve the catalog of a specific message
     
-        GET     /account/<hash>/message/<uuid>/block/<id>
+        GET     /account/<hash>/message/box/<box>/<uuid>/block/<id>
             retrieve the given block of a specific message
     
-        GET     /account/<hash>/message/<uuid>/attachment/<id>
+        GET     /account/<hash>/message/box/<box>/<uuid>/attachment/<id>
             retrieve the given attachment of a specific message
 
 ## Authentication
@@ -58,5 +58,6 @@ And should be signed with RSA256 with your PRIVATE account key. This key must ma
 ## Maybe we should add:
 
         mailinglists
-           /mailinglist/<mailinglistid>/subscribe
-           /mailinglist/<mailinglistid>/unsubscribe
+           /account/<id>/mailinglists
+           /account/<id>/mailinglist/<mailinglistid>/subscribe
+           /account/<id>/mailinglist/<mailinglistid>/unsubscribe
