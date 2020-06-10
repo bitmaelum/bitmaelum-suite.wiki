@@ -2,7 +2,7 @@ How to start an organisation:
 
 1. Make sure you have a working mail server
 
-2. Create an organisation:
+2. Create an organisation by allowing the organisation on the mailserver and creating it:
 
         mail-server-config allow-organisation @example!
         account create-org @example! <token> --server mailv2.example.org
@@ -11,7 +11,7 @@ How to start an organisation:
 
         account sign-org @example! server.crt server.key --server mailv2.example.org 
 
-4. Invite a user to the organisation:
+4. Invite an account to the organisation and create the account:
 
         mail-server-config allow-registration john@example!
         account create john@example! <token> --server mailv2.example.org
