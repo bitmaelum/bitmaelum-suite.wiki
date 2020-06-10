@@ -61,7 +61,10 @@ Since finding public keys is difficult to do decentralized (can we leverage DHT 
 
 
 # Who can register an account
-A mail server can accept the registration of accounts. This can be done for everybody (any handle/organization is welcome), or strict (only users in a certain organizations are welcome) or whitelisted (only certain handle/organizations are welcome)
+A mail server can accept the registration of accounts. This can be done for everybody (any handle/organization is welcome), or strict (only users in certain organizations are welcome) or whitelisted (only certain handle/organizations are welcome)
+
+We can create invitations for accounts that expire after a certain number of days. Each invitation is a token. Users are allowed to register that specific account on the server with that token. 
+
 
 # Validation of users
 Users are not validated and are as-is. As soon as a user registers on a mailserver, it can create a verified account by signing the account with its private key (TODO: is this not an open-proxy kind of system, where hostiles scan mailservers, create accounts and send (illegal) data to others?)
@@ -81,8 +84,11 @@ TODO: how would signing work? Is this just another call on the mailserver:
 
      /account/<hash:postmaster@acmecorp!>/organisation/enrol
 
+Maybe there should be no such thing as open organisations. When you have a organisation, you must invite users. 
+
+
 # How can we start organizations?
-Organizations should have very high proof-of-work. It should take hours before an organization is created just to make sure we don't flood the network with organizations (TODO: what happens if it does? Does it matter).
+Organizations should have very high proof-of-work. It should take hours before an organization is created just to make sure we don't flood the network with organizations (TODO: what happens if it does? Does it matter?).
 
 # Trust your organization
 Organizations should be able to be verified. For instance, how do we know that acme corp organization is indeed acme corp?
