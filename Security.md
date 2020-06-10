@@ -8,7 +8,9 @@ These are the things we thought about, or that still pose problems:
      - logging into the mailserver to send emails
      - decrypting emails (which are encrypted through its public key)
 
-should we use Ed25519 instead? Thoughts? Theoretically it's possible to use any type of key. We just need to make sure we can differentiate between the different encryptions used. FOr instance, the SSH-RSA tag in front of SSH keys?
+~~should we use Ed25519 instead? Thoughts? Theoretically it's possible to use any type of key. We just need to make sure we can differentiate between the different encryptions used. FOr instance, the SSH-RSA tag in front of SSH keys?~~
+
+RSA can be used for encryption and signing. It would be nice if we can use separate system for both encryption and signing.
 
   - Once a private key is exposed, the following can happen
     - we can write emails on behalf of somebody
