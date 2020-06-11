@@ -100,6 +100,28 @@ The message client could then display the certificate name found in the cert(and
 This will leverage the certificate network of x509 certificates (could we even automatically generate certificates through AcmeProvider?)
 
 
+Another way would be to use domain key system. By adding additional information in an organization, we can provide more info about 
+
+     /organisation/<hash>
+     {
+       "address": "@Example!"
+       "name": "My Organisation inc."
+       "url": "www.example.org"
+       "twitter": "@example"
+       "contact": "hello@example!"
+       "validated_by": {
+         "domain_key": {
+           "record": "example.mailv2.example.org"
+           "data": "Foobarbaz"
+         }
+       }
+     }
+
+
+This way, an organisation can be pinged/fingered for information including verification information. In the example above, this would mean it is validated through a domain_key DNS record that contains a private key encrypted hash of the given data (`Foobarbaz`).
+
+By using a "validated_by" system, we can add multiple ways to validate an organisation (through x509 certs, domain_key, others etc)
+
 # How to deal with double/fake accounts?
 Creating an account requires CPU effort. For every account that is available to the outside world, a proof-of-work should be completed. Mail servers can define how many bits of work are needed before an address is accepted.
 
