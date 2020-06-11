@@ -87,9 +87,9 @@ Let's assume we're AcmeCorp and have the following handle:
 
 what stops me from setting up my own mailserver and create the account `not-a-pishing-email-account@acmecorp!`?
 
-~~~Theoretically, nothing, so we should be able to make sure that we cannot do this. One way maybe could be to have a "postmaster@acmecorp" account on each organization. Since this is a special address, we can fetch information, like its public key, but also organization information.
+Theoretically, nothing, so we should be able to make sure that we cannot do this. One way maybe could be to have a "postmaster@acmecorp" account on each organization. Since this is a special address, we can fetch information, like its public key, but also organization information.
 
-We could let `postmaster@acmecorp!` SIGN any accounts from `@acmecorp` domain. If not signed, it cannot be used for sending and receiving.~~~
+We could let `postmaster@acmecorp!` SIGN any accounts from `@acmecorp` domain. If not signed, it cannot be used for sending and receiving.
 
 TODO: how would signing work? Is this just another call to the mailserver:
 
