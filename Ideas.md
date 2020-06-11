@@ -10,9 +10,9 @@ or even without an organization:
 
 Like domain-names, it's possible to have organizations to which users belong. This way we can differentiate between John at organization 1 and john at organization 2.
 
-Users and organization names should be [a-z0-9\-\.], case insensitive. Users have a minimum of 3 chars. Organisations have a minimum of 2 chars.
+Users and organization names should be `[a-z0-9\-\.]`, case insensitive. Users have a minimum of 3 chars. Organizations have a minimum of 2 chars.
 
-All chars are ASCII-7 encoded (only one byte per char is used). This means that we do not accept non-ascii chars (like emoticons, umlauts, accents, etc) (Why not? Would this make things easier for users? How does email do this?)
+All chars are ASCII-7 encoded (only one byte per char is used). This means that we do not accept non-ASCII chars (like emoticons, umlauts, accents, etc) (Why not? Would this make things easier for users? How does email do this?)
 
 Current regular expression to validate mailv2 addresses:
 
@@ -39,7 +39,7 @@ Bad:
 
 for instance:
 
-  john@finance.acmecorp!
+       john@finance.acmecorp!
   
   
 # Catchall?
@@ -66,6 +66,17 @@ A mail server can accept the registration of accounts. This can be done for ever
 We can create invitations for accounts that expire after a certain number of days. Each invitation is a token. Users are allowed to register that specific account on the server with that token. 
 
 
+# Who got there first?
+What happens if two people try to register the same address. We need some kind of system that allows us to decide race-conditions for instance. For instance, you can register your twitter handle, but as soon as this is registered, nobody else can. Since this system is intended to be decentralized, we need a decentralized way of figuring out if an account exists of not.
+
+(I can hear already things like blockchain and such. How would that even work? What if the chain consists of a gazillion records? Do we need a separate system to manage this?) 
+
+Somehow, it seems inevitable to have a centralized system somewhere. Either a central resolve-server where we can add addresses and as soon as an address is added, nobody else can add that same address (do we need a large proof-of-work in order to create addresses this way in order to combat address hijackers?) Do we need to signup somehow with a (re)captcha?
+
+It might be ok that multiple users "use" the same address. I can setup a "facebook.com" mailserver and add my own facebook email accounts. It's the fact that OTHER mailservers will not use my mailserver to send mail, but rather the one configured in the DNS record of facebook.com. 
+
+In our case, multiple users could use the same address, but only the one registered to the resolve-system will be able to resolve. (standing on the shoulder of giants: seems we are redesigning DNS, and badly?)
+
 # Validation of users
 Users are not validated and are as-is. As soon as a user registers on a mailserver, it can create a verified account by signing the account with its private key (TODO: is this not an open-proxy kind of system, where hostiles scan mailservers, create accounts and send (illegal) data to others?)
 
@@ -76,15 +87,19 @@ Let's assume we're AcmeCorp and have the following handle:
 
 what stops me from setting up my own mailserver and create the account `not-a-pishing-email-account@acmecorp!`?
 
-Theoretically, nothing, so we should be able to make sure that we cannot do this. One way maybe could be to have a "postmaster@acmecorp" account on each organization. Since this is a special address, we can fetch information, like its public key, but also organization information. 
+~~~Theoretically, nothing, so we should be able to make sure that we cannot do this. One way maybe could be to have a "postmaster@acmecorp" account on each organization. Since this is a special address, we can fetch information, like its public key, but also organization information.
 
-We could let `postmaster@acmecorp!` SIGN any accounts from `@acmecorp` domain. If not signed, it cannot be used for sending and receiving.
+We could let `postmaster@acmecorp!` SIGN any accounts from `@acmecorp` domain. If not signed, it cannot be used for sending and receiving.~~~
 
-TODO: how would signing work? Is this just another call on the mailserver:
+TODO: how would signing work? Is this just another call to the mailserver:
 
-     /account/<hash:postmaster@acmecorp!>/organisation/enrol
+     /organisation/<hash:@acmecorp!>/enrol/<user>/<token>
 
-Maybe there should be no such thing as open organisations. When you have a organisation, you must invite users. 
+Only users that are explicitly invited with a token are allowed to create this account.
+
+hostile mail-servers: how do we know the organisation did this? Maybe the organisation signs each account with their private key, so we can use the organisation's public key to validate if it's a legal user.
+
+What happens when an email account is deleted or retraced (person fired or moved to another company?) 
 
 
 # How can we start organizations?
