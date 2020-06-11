@@ -9,7 +9,10 @@ How to start an organisation:
 
 3. Assign certificate proof to your organisation:
 
-        account sign-org @example! server.crt server.key --server mailv2.example.org 
+        account sign-org domain-key @example! --domain example.org --server mailv2.example.org 
+
+   This will return a DNS record that must be added to the DNS of example.org as a TXT record.
+
 
 4. Invite an account to the organisation and create the account:
 
