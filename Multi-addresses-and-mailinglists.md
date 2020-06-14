@@ -33,14 +33,14 @@ The tuple is known on the mail-server. If the mail-server does not match the tup
 
 ## Example
 
-We have an sender address `0facdc971111a5d8324ce8c3f79f05566efbe02656cb7d4589b55748dacd9962` (`info@bitmaelum!`)
-We have a mailing list ID: `31786431-52fa-415f-9076-2025eb8cd800`
-We have a subscription ID: `87c800d1-b6eb-4e0e-93d3-adc3d43693f9`
-We have an address `2e4551de804e27aacf20f9df5be3e8cd384ed64488b21ab079fb58e8c90068ab` (`example!`)
+* We have an sender address `0facdc971111a5d8324ce8c3f79f05566efbe02656cb7d4589b55748dacd9962` (`info@bitmaelum!`)
+* We have a mailing list ID: `31786431-52fa-415f-9076-2025eb8cd800`
+* We have a subscription ID: `87c800d1-b6eb-4e0e-93d3-adc3d43693f9`
+* We have an address `2e4551de804e27aacf20f9df5be3e8cd384ed64488b21ab079fb58e8c90068ab` (`example!`)
 
 We should generate a signature by encrypting the following information with the sender address private key:
 
-  SHA256(sender address + ":" + mailinglist id + ":" + subscription id + ":" + recipient address)
+        SHA256(sender address + ":" + mailinglist id + ":" + subscription id + ":" + recipient address)
 
 Only when the signature is correct (by checking against the public key of the sender), and the mailing-list, subscription, address tuple is found ON THE MAILSERVER, then the message is accepted.
 
