@@ -1,13 +1,7 @@
-We should be able to deduce everything based on a single environment setting:
-
-       BITMAELUM_ROOT=/opt/bitmaelum
-
-if the environment is not set, it defaults to the current working directory.
-
 Finding the server and client configuration:
 
 1. If -c or --config is set, use this (error on file not found)
-2. if BITMAELUM_ROOT is set, check if `${BITMAELUM_ROOT}/server-config.yml` is set (or fallthrough)
+2. check if `./server-config.yml` is set (or fallthrough)
 3. check if ~/.bitmaelum/server-config.yml is set (or fallthrough)
 4. check if /etc/bitmaelum/server-config.yml is set (or fallthrough)
 5. Error
