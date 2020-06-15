@@ -1,0 +1,1 @@
+![BitMaelum Logo](https://bitmaelum.com/logo_and_name.svg)
