@@ -7,14 +7,13 @@
 
         ./bm-config init-config --server
 
-   This will generate a template `server-config.yaml` and `client-config.yaml`. Make sure you configure these settings
-   properly, but the default settings should be secure enough. Note that you will need to change the `config.server.host` setting to either the public IP or even `0.0.0.0` if you want to listen on all interfaces.
+   This will generate a template `server-config.yml`. Make sure you configure these settings properly, but the default settings should be secure enough. Note that you will need to change the `config.server.host` setting to either your public IP or `0.0.0.0` if you want to listen on all interfaces.
 
 2. Obtain a server certificate and key for your given hostname (see [LetsEncrypt](LetsEncrypt) certificates).
   
    You can generate your own self-signed certificates by using:
 
-        ./bm-config generate-certs --domain <bitmaelum.example.org>
+        ./bm-config generate-cert --domain <bitmaelum.example.org>
 
    The certificates are stored in `server.cert` and `server.key`. Make sure you point to these files in your `server-config.yaml` file. Note that running with self-signed certificates is NOT RECOMMENDED as other mail-servers can deny mail from servers with invalid or self-signed certificates.
 
