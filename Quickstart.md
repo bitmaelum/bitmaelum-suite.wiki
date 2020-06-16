@@ -21,7 +21,7 @@
   
          ./bm-server
 
-   This will start the server on `127.0.0.1:2424` by default. Configure your `server-config.yaml` if you want to make your server accessible from the outside world (you need a valid certificate if you want to communicate with other mail-servers)
+   This will start the server on `127.0.0.1:2424` by default. Configure your `server-config.yml` if you want to make your server accessible from the outside world (you need a valid certificate if you want to communicate with other mail-servers)
 
    Test the server by running an HTTP request to it:
 
@@ -41,11 +41,11 @@ Set up your email account and register it to your mail server:
 
 1. Generate a client configuration and change its settings according to your needs.
 
-      ./bm-config init-config --client
+         ./bm-config init-config --client
 
 2. Create a new mail account:
 
-          ./mail-client account create <address\!> <mailserver>
+         ./bm-client account create <address\!> <mailserver>
 
    This will ask all kinds of questions in order to set up your account and register it at your mail-server. Note that you will need the invitation token as generated on the mail-server.
 
