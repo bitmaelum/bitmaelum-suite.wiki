@@ -5,7 +5,7 @@
 
 1. Generate your server configuration
 
-      ./bm-config init-config --server
+        ./bm-config init-config --server
 
    This will generate a template `server-config.yaml` and `client-config.yaml`. Make sure you configure these settings
    properly, but the default settings should be secure enough. Note that you will need to change the `config.server.host` setting to either the public IP or even `0.0.0.0` if you want to listen on all interfaces.
