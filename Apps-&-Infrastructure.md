@@ -2,8 +2,8 @@ Finding the server and client configuration:
 
 1. If -c or --config is set, use this (error on file not found)
 2. check if `./server-config.yml` is set (or fallthrough)
-3. check if ~/.bitmaelum/server-config.yml is set (or fallthrough)
-4. check if /etc/bitmaelum/server-config.yml is set (or fallthrough)
+3. check if `~/.bitmaelum/server-config.yml` is set (or fallthrough)
+4. check if `/etc/bitmaelum/server-config.yml` is set (or fallthrough)
 5. Error
 
 
