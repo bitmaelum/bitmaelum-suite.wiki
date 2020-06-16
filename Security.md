@@ -22,7 +22,7 @@ Encryption works the following way:
 
 - We fetch the public key from the receiver. This can be done by contacting the receiver's mail-server, or maybe even through a DHT system.
 - We encrypt with AES-256-GCM the body blocks and attachments of the message. Each with their own key and nonce.
-- We generate a catalog with information about these blocks and attachments like checksums, size and keys (should keys be encrypted, since the catalog will be encrypted as well).
+- We generate a catalog with information about these blocks and attachments like checksums, size and keys (keys in the catalog should NOT be encrypted, since the catalog will be encrypted as well and we encrypt the catalog key in the header per recipient).
 - We encrypt the catalog with AES-256-GCM.
 - We create a message header, with the checksum and size of the catalog, together with the key that is encrypted with the public RSA key of the receiver.
 
