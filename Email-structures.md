@@ -2,7 +2,7 @@
 
 ## Mail database
 
-The system is pluggable. We have a single interface which we can implement a whole file storage system. This means it would be fairly simple to change from a file-system to a database-storage system (or hybrid) instead.
+The system is pluggable. We have a single interface in which we can implement a whole file storage system. This means it would be fairly simple to change from a file-system to a database-storage system (or hybrid) instead.
  
     .maildb/
         1d/                                                                                 # first two chars of the sha256 hash of the email address
@@ -11,7 +11,7 @@ The system is pluggable. We have a single interface which we can implement a who
                 inbox/                                                                      # mail directories
                     .info.json                                                              # Information about the mailbox. Like description and quota
                     9fe27f14-a30b-46c9-9303-060dbcbae92d/                                   # directory per email, consisting of email ID
-                        header.json                                                         # header file of email (you need to have key/iv for decoding catalog.json.enc)
+                        header.json                                                         # header file of email (you need to have key for decoding catalog.json.enc)
                         catalog.json.enc                                                    # encrypted catalog.json file (see below)
                         34e941f2-5e5f-4855-94a1-73572a5f8f29.enc                            # one or more blocks or files, based on ID from the catalog (encrypted, but not base64 encoded)
                         113c9c21-3319-4026-92d2-57181734410a.enc
@@ -45,8 +45,7 @@ as little metadata as possible.
           { "hash": "sha256", "value": "61b0476f8e249c68bbaa14222de9f29f078133ff9d0b461d69b78f5a63f5b678" },
         ],
         "crypto": "rsa+aes256"  
-        "encrypted_key": "hlyhaNEVfLfkHVCcexyMXGLRTGPaZElrj49ktvFFZf8eo/wvUJaG/Szt7+Bu7tJWRVnoyP2kldKl79ZrxtfmQOcXw1spJO8pjrqxy1ZM68KnawOW2jPqjNBexJER4ibkRF2ILWZplo4bumrvpfuX80HGZXeFCO7MP/SdUtyvxt/BMfJv4E/l+q/6YfP+apMvyPiEkwg4CaBRXhXhyB665L6BtKlFNI38Vg6jUaJ3SXYi0R7vGUmAfWBiuaI5G2nBw0i1IDZAu3dVundBE3PJsU48eyAt1JAEQ7I0rh3D9VfzCojRGM9pYxcQfGO0/lu0zinl+WTpSfNsOuzvg2MsSKXq5VTMJnNQv4tIYoEY68rOwa4XR//2s8FdfB2K84vWiNhrMOvPz4QqQ04yLq/4VrRB6L881JRpXEt7l7bcLPuQDyGBl8kq+k5ONpMfs/w/+WjySd8N/PGPyXBhnKWP9YnxpHbqZ+t1AyNj9bYdcyOqzUHQLk3/jAq0z7VTInYiV/vTztR2ZdKewm2Yfl1r4uH3Z7d/v6W+Vgy/DuONvF433Z9vAfuoWbtBM+qqzZuFZH6DWSFWicZkFYF50pN1rooafmycM9yemWkaOdN8tE/u26puOacH9R87stSjjNbdy9CXWy+ZJ7Jjj62o3SzfmbFeOi/24Vd0NfvMDpZkDjo=",
-        "iv": "l1Pk4gkdolVrm7dpR569vg=="
+        "encrypted_key": "hlyhaNEVfLfkHVCcexyMXGLRTGPaZElrj49ktvFFZf8eo/wvUJaG/Szt7+Bu7tJWRVnoyP2kldKl79ZrxtfmQOcXw1spJO8pjrqxy1ZM68KnawOW2jPqjNBexJER4ibkRF2ILWZplo4bumrvpfuX80HGZXeFCO7MP/SdUtyvxt/BMfJv4E/l+q/6YfP+apMvyPiEkwg4CaBRXhXhyB665L6BtKlFNI38Vg6jUaJ3SXYi0R7vGUmAfWBiuaI5G2nBw0i1IDZAu3dVundBE3PJsU48eyAt1JAEQ7I0rh3D9VfzCojRGM9pYxcQfGO0/lu0zinl+WTpSfNsOuzvg2MsSKXq5VTMJnNQv4tIYoEY68rOwa4XR//2s8FdfB2K84vWiNhrMOvPz4QqQ04yLq/4VrRB6L881JRpXEt7l7bcLPuQDyGBl8kq+k5ONpMfs/w/+WjySd8N/PGPyXBhnKWP9YnxpHbqZ+t1AyNj9bYdcyOqzUHQLk3/jAq0z7VTInYiV/vTztR2ZdKewm2Yfl1r4uH3Z7d/v6W+Vgy/DuONvF433Z9vAfuoWbtBM+qqzZuFZH6DWSFWicZkFYF50pN1rooafmycM9yemWkaOdN8tE/u26puOacH9R87stSjjNbdy9CXWy+ZJ7Jjj62o3SzfmbFeOi/24Vd0NfvMDpZkDjo="
       }
     }
 
@@ -63,9 +62,8 @@ as little metadata as possible.
     catalog.size                    Size (in bytes) of the catalog file
     catalog.checksum[].hash         The hash method for the given checksum
     catalog.checksum[].value        Actual hash value for the whole catalog file
-    catalog.crypto                  The crypto used for encrypting the catalog file. Only "rsa+aes256" is available for now.
-    catalog.encrypted_key           RSA encrypted aes256 key. Encrypted with the public key of the receiver
-    catalog.iv                      IV of the aes256 encryption.  
+    catalog.crypto                  The crypto used for encrypting the catalog file. Only "rsa+aes256gcm" is available for now.
+    catalog.encrypted_key           RSA encrypted 256-bit key. Encrypted with the public key of the receiver
 
 
 ## Message Catalog file
@@ -74,17 +72,15 @@ directly from the mail server.
 
     {
       "catalog": "RV5Ac2yroHISyHnS/+3vLF3n0OYtGpJ38YZdvovL3Jt8Yf1yrUR0V3STYjf4PxpDMXhvhPJXpeCw0YENpkTfsT/l8xIH4fTB2Cko5QNb",
-      "crypto": "rsa+aes256"
-      "encrypted_key": "hlyhaNEVfLfkHVCcexyMXGLRTGPaZElrj49ktvFFZf8eo/wvUJaG/Szt7+Bu7tJWRVnoyP2kldKl79ZrxtfmQOcXw1spJO8pjrqxy1ZM68KnawOW2jPqjNBexJER4ibkRF2ILWZplo4bumrvpfuX80HGZXeFCO7MP/SdUtyvxt/BMfJv4E/l+q/6YfP+apMvyPiEkwg4CaBRXhXhyB665L6BtKlFNI38Vg6jUaJ3SXYi0R7vGUmAfWBiuaI5G2nBw0i1IDZAu3dVundBE3PJsU48eyAt1JAEQ7I0rh3D9VfzCojRGM9pYxcQfGO0/lu0zinl+WTpSfNsOuzvg2MsSKXq5VTMJnNQv4tIYoEY68rOwa4XR//2s8FdfB2K84vWiNhrMOvPz4QqQ04yLq/4VrRB6L881JRpXEt7l7bcLPuQDyGBl8kq+k5ONpMfs/w/+WjySd8N/PGPyXBhnKWP9YnxpHbqZ+t1AyNj9bYdcyOqzUHQLk3/jAq0z7VTInYiV/vTztR2ZdKewm2Yfl1r4uH3Z7d/v6W+Vgy/DuONvF433Z9vAfuoWbtBM+qqzZuFZH6DWSFWicZkFYF50pN1rooafmycM9yemWkaOdN8tE/u26puOacH9R87stSjjNbdy9CXWy+ZJ7Jjj62o3SzfmbFeOi/24Vd0NfvMDpZkDjo=",
-      "iv": "l1Pk4gkdolVrm7dpR569vg==",
+      "crypto": "rsa+aes256gcm"
+      "encrypted_key": "hlyhaNEVfLfkHVCcexyMXGLRTGPaZElrj49ktvFFZf8eo/wvUJaG/Szt7+Bu7tJWRVnoyP2kldKl79ZrxtfmQOcXw1spJO8pjrqxy1ZM68KnawOW2jPqjNBexJER4ibkRF2ILWZplo4bumrvpfuX80HGZXeFCO7MP/SdUtyvxt/BMfJv4E/l+q/6YfP+apMvyPiEkwg4CaBRXhXhyB665L6BtKlFNI38Vg6jUaJ3SXYi0R7vGUmAfWBiuaI5G2nBw0i1IDZAu3dVundBE3PJsU48eyAt1JAEQ7I0rh3D9VfzCojRGM9pYxcQfGO0/lu0zinl+WTpSfNsOuzvg2MsSKXq5VTMJnNQv4tIYoEY68rOwa4XR//2s8FdfB2K84vWiNhrMOvPz4QqQ04yLq/4VrRB6L881JRpXEt7l7bcLPuQDyGBl8kq+k5ONpMfs/w/+WjySd8N/PGPyXBhnKWP9YnxpHbqZ+t1AyNj9bYdcyOqzUHQLk3/jAq0z7VTInYiV/vTztR2ZdKewm2Yfl1r4uH3Z7d/v6W+Vgy/DuONvF433Z9vAfuoWbtBM+qqzZuFZH6DWSFWicZkFYF50pN1rooafmycM9yemWkaOdN8tE/u26puOacH9R87stSjjNbdy9CXWy+ZJ7Jjj62o3SzfmbFeOi/24Vd0NfvMDpZkDjo="
    }
 
 ### explanation
 
     catalog                   Encrypted catalog data
     crypto                    Crypto used (rsa+aes supported)
-    encrypted_key             RSA encrypted aes256 key
-    iv                        IV for aes256
+    encrypted_key             RSA encrypted 256bit key
 
 ## Decrypted Catalog file
 
@@ -216,9 +212,8 @@ directly from the mail server.
     catalog.blocks[].id                             UUID of the block
     catalog.blocks[].type                           Block name (html, mobile, text)
     catalog.blocks[].size                           Size of the block in bytes
-    catalog.blocks[].crypto                         Crypto used (rsa+aes supported)
-    catalog.blocks[].key                            RSA encrypted aes256 key
-    catalog.blocks[].iv                             IV for aes256
+    catalog.blocks[].crypto                         Crypto used (rsa+aes256gcm supported)
+    catalog.blocks[].key                            RSA encrypted 256 bit key
     catalog.blocks[].compression                    Compression method used (gzip)
     catalog.blocks[].checksum[].hash                The hash method for the given checksum
     catalog.blocks[].checksum[].value               Actual hash value for the whole catalog file
@@ -227,9 +222,8 @@ directly from the mail server.
     catalog.attachments[].mimetype                  Mimetype of the file
     catalog.attachments[].filename                  Original filename
     catalog.attachments[].size                      Size of the block in bytes
-    catalog.attachments[].crypto                    Crypto used (rsa+aes supported)
-    catalog.attachments[].encrypted_key             RSA encrypted aes256 key
-    catalog.attachments[].iv                        IV for aes256
+    catalog.attachments[].crypto                    Crypto used (rsa+aes256gcm supported)
+    catalog.attachments[].encrypted_key             RSA encrypted 256 bit key
     catalog.attachments[].compression               Compression method used (gzip)
     catalog.attachments[].checksum[].hash           The hash method for the given checksum
     catalog.attachments[].checksum[].value          Actual hash value for the whole catalog file
