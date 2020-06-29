@@ -25,13 +25,13 @@
 
    Test the server by running an HTTP request to it:
 
-          curl 127.0.0.1:2424/info
+          curl 127.0.0.1:2424
 
-   This should return global information about your BitMailum server
+   This should return a nice BitMaelum logo.
 
-4. Make sure your server accepts the registration of a new email account
+4. Invite a new address to register on the server:
 
-         ./bm-config allow-registration <address\!>
+         ./bm-config create-invite <address\!>
 
    This will result in a token which you need to use when registering your account locally.
 
@@ -55,7 +55,7 @@ Set up your email account and register it to your mail server:
 
         ./bm-client send --from "<address\!>" --to "hello@bitmealum\!" \
           --subject "New account created" \
-          --content "text,Hello world"
+          --blocks "text,Hello world"
 
    This will return a lovely message back to your address.
 
