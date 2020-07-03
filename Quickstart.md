@@ -54,8 +54,7 @@ Set up your email account and register it to your mail server:
 3. Send out a test email to the global bouncer to see if things work:
 
         ./bm-client send --from "<address\!>" --to "hello@bitmealum\!" \
-          --subject "New account created" \
-          --blocks "text,Hello world"
+          --subject "New account created"
 
    This will return a lovely message back to your address.
 
