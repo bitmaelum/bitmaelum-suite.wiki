@@ -10,11 +10,11 @@ In our system, there is no such thing as DNS, as we don't use domain-name system
 
 We want to see if we can leverage a DHT system like Kademlia for this. For now, we use a centralized 🤦 system instead.
 
-This is running on https://resolve.mailv2.nl.
+This is running on https://resolver.bitmaelum.nl.
 
 ## Fetching resolve information
 
-     GET https://resolve.mailv2.nl/<sha256 of address>
+     GET https://resolver.bitmaelum.com/<sha256 of address>
 
 This will return something like this:
 
@@ -33,7 +33,7 @@ This will return something like this:
                     wldJF3noOcuwLlCArYeYplzd2aaHEfQAG9IUZ6pLFJhFkggFisbsB8JUH5gL2SQX
                     MDgB/Om+IO/05IodJ/E+FB2vOgxIi2FKeQore+fr6XEri2gBXfLzLY8CAwEAAQ==
                     -----END RSA PUBLIC KEY-----", 
-     "address": "mailv2.ngrok.io"
+     "address": "bitmaelum.mydomain.org"
      }
 
 This way we can simply resolve the mailserver for the given (hashed) address AND have its public key as well so we don't need to query this directly from the mailserver (we could if we want).
@@ -43,7 +43,7 @@ It's possible to add multiple addresses in the address list, this way we can spe
 ## Adding resolve information
 In order to add new information for an address, you need to send the following:
  
-   POST https://resolve.mailv2.nl/<sha256>
+   POST https://resolver.bitmaelum.com/<sha256>
    
 with the following JSON body:
 
@@ -57,7 +57,7 @@ with the following JSON body:
                      8WE7KPv7vIx4R+D3ADM11lFAFA16WcuQfv8APrXw/gX9h0RDUT2QhPRr5k1CbLhc
                      GQIDAQAB
                      -----END PUBLIC KEY-----",
-       "address": "https://mailv2.ngrok.io/",
+       "address": "https://bitmaelum.example.org/",
        "signature": "cYf8K97F4TfNtl472Hl3nfbNV22RkXSCMToG7rn7KOjazRv8faa1LG4tytUuZ/Z0Srr0asUlPf8bxVQgZwDJtsRpwgcJuiimAOoi9eLa9zQO/tEBRWCiBxCk1OZP2s/Fz/yLtqoQPBE2lx4Z+t4tvw39kcajvXIuD47STpQgpEIZyLqUTriXSDR4xWeO2T4CP8PmC5JQ0BxXCX0h8Yyw9nS44Qobncqd+e5hh6ZuFEtWjdOLKmv1i/v1U+G9GB2CE69inC3l/tVJ+hWw47G/wTH8g0RitpHR/TW6Gr4YxjGGj19COnQVpQflt/y4tCwfvM+H3aOidTPoh+IhGbFpdA=="
 }
     }
@@ -74,7 +74,7 @@ The hash is checked with the public key that is found on one of the servers give
 ## Deleting resolve information
 Deleting a key can be done through:
 
-   DELETE https://resolve.mailv2.nl/<sha256>
+   DELETE https://resolver.bitmaelum.org/<sha256>
 
 with the following JSON body:
 
@@ -88,4 +88,3 @@ The hash is checked with the public key that is found on one of the servers curr
 
 ## NOTE:
 NOTE: this means that when a server is not available (anymore), we cannot remove (or change) the key. Somehow, we need to be able to add, change and remove keys without any interference of mailservers. 
-                    

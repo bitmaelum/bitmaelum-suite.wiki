@@ -1,4 +1,4 @@
-Mailv2 tends to fix a few problems with current email systems. Many of the problems originate from the fact that mail should be backward compatible and thus the proposed solutions are often bandages instead of real solutions.
+BitMaelum tends to fix a few problems with current email systems. Many of the problems originate from the fact that mail should be backward compatible and thus the proposed solutions are often bandages instead of real solutions.
 
 This system wants to provide the following benefits over regular email:
 

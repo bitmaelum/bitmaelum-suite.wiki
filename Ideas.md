@@ -14,7 +14,7 @@ Users and organization names should be `[a-z0-9\-\.]`, case insensitive. Users h
 
 All chars are ASCII-7 encoded (only one byte per char is used). This means that we do not accept non-ASCII chars (like emoticons, umlauts, accents, etc) (Why not? Would this make things easier for users? How does email do this?)
 
-Current regular expression to validate mailv2 addresses:
+Current regular expression to validate BitMaelum addresses:
 
       (^[a-z0-9][a-z0-9\.\-]{2,63})(?:@([a-z0-9][a-z0-9\.\-]{1,63}))?!$
 
@@ -57,7 +57,7 @@ NOTE: this would make it a special address. Do we want this?
 # Finding public keys from senders and receivers
 When creating an email, it's possible to do this offline. Since these emails cannot be sent anyway, they remain in the users' outbox until a connection is available to the sender's account.
 
-Since finding public keys is difficult to do decentralized (can we leverage DHT for this?), we use a centralized server for now. This server is running at https://resolve.mailv2.nl 
+Since finding public keys is difficult to do decentralized (can we leverage DHT for this?), we use a centralized server for now. This server is running at https://resolver.bitmaelum.org 
 
 
 # Who can register an account
@@ -126,7 +126,7 @@ Another way would be to use domain key system. By adding additional information 
        "contact": "hello@example!"
        "validated_by": {
          "domain_key": {
-           "record": "example.mailv2.example.org"
+           "record": "example.bitmaelum.example.org"
            "data": "Foobarbaz"
          }
        }

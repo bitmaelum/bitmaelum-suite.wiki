@@ -2,12 +2,12 @@
 
 ## Mail database
 
-The system is pluggable. We have a single interface in which we can implement a whole file storage system. This means it would be fairly simple to change from a file-system to a database-storage system (or hybrid) instead.
+The system internally should be pluggable. We have a single interface in which we can implement a whole file storage system. This means it would be fairly simple to change from a file-system to a database-storage system (or hybrid) instead.
  
     .maildb/
         1d/                                                                                 # first two chars of the sha256 hash of the email address
             9A6E493390DA308F5A082E4DC4ABA11BC0B4C0829BB3DCE222897E8B3CCE3A/                 # Remainder of the sha256 hash of the email address
-                .pubkeys.json                                                               # Public keys for this account.                                                                          
+                .keys.json                                                               # Public keys for this account.                                                                          
                 inbox/                                                                      # mail directories
                     .info.json                                                              # Information about the mailbox. Like description and quota
                     9fe27f14-a30b-46c9-9303-060dbcbae92d/                                   # directory per email, consisting of email ID
@@ -228,7 +228,4 @@ directly from the mail server.
     catalog.attachments[].checksum[].hash           The hash method for the given checksum
     catalog.attachments[].checksum[].value          Actual hash value for the whole catalog file
     
-    
-    
-    
-    
+

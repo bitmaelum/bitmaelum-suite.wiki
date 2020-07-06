@@ -19,8 +19,8 @@ Something like:
 It should not be possible to generate an account inside an organisation. When creating an account for a organisation (like: `joshua@microsoft!`, it should contact the `@microsoft!` organisation and ask if this is allowed. 
 
   Client: resolve @microsoft!
-  Server: @microsoft! is at mailv2.microsoft.com
-  Client: POST mailv2.microsoft.com/sign/joshua@microsoft!
+  Server: @microsoft! is at bitmaelum.microsoft.com
+  Client: POST bitmaelum.microsoft.com/sign/joshua@microsoft!
   Server: signature is SHA256:12345678910
 
 

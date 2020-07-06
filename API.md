@@ -1,17 +1,23 @@
-# API calls 
-There seems like API calls that we have. All non-public endpoints are called with authentication (see below).
+# API calls
+BitMealum communicates client/server and server/server through the same HTTP/JSON api. A server has both authenticated 
+and unauthenticated endpoints.
 
-        GET     /info
-            PUBLIC: information about the server.
+### Unauthenticated endpoints 
+
+        GET     /
+            PUBLIC: information about the server. Mostly displaying a logo for now
 
         POST    /account/<hash>
-            creates a new account (if registration is open)
+            creates a new account on the server
 
         GET     /account/<hash>
-            PUBLIC: Finger account. Get information about the given account or organization.
+            PUBLIC: Finger account. Get information about the given account or organization. (@TODO: do we want this?)
     
         GET     /account/<hash>/keys
             PUBLIC: retrieves the public keys for this account 
+
+### Authenticated endpoints
+To authenticate, please see below.
 
         GET     /account/<hash>/boxes
             retrieves a list of all mailboxes available
@@ -55,7 +61,9 @@ The JWT token is generated as follows:
 And should be signed with RSA256 with your PRIVATE account key. This key must match the public key on the server for the given account.
 
 
-## Maybe we should add:
+## Future endpoints
+
+These endpoints will probably be added in the near future:
 
         mailinglists
            /account/<id>/mailinglists
