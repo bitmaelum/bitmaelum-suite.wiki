@@ -9,25 +9,31 @@
 
    This will generate a template `server-config.yml`. Make sure you configure these settings properly, but the default settings should be secure enough. Note that you will need to change the `config.server.host` setting to either your public IP or `0.0.0.0` if you want to listen on all interfaces.
 
-2. Obtain a server certificate and key for your given hostname (see [LetsEncrypt](LetsEncrypt) certificates).
+2. Obtain a server certificate and key for your given hostname by either generating self-signed or valid certificates through Let's Encrypt:
   
-   You can generate your own self-signed certificates by using:
+   2A You can generate your own self-signed certificates by using:
 
         ./bm-config generate-cert --domain <bitmaelum.example.org>
 
    The certificates are stored in `server.cert` and `server.key`. Make sure you point to these files in your `server-config.yaml` file. Note that running with self-signed certificates is NOT RECOMMENDED as other mail-servers can deny mail from servers with invalid or self-signed certificates.
+   (@TODO: certificates should be stored on the configured paths if they don't exist yet)
+
+
+   2B You can generate letsencrypt certificates by using:
+
+      ./bm-config letsencrypt 
+
+   Note that for letsencrypt you need to have an open port 80 to the outside world. This most likely means you need root permission as well. It's possible setup a proxy to a non-privileged port and use the `-p` option.
 
 3. Run the mail server:
   
          ./bm-server
 
-   This will start the server on `127.0.0.1:2424` by default. Configure your `server-config.yml` if you want to make your server accessible from the outside world (you need a valid certificate if you want to communicate with other mail-servers)
-
-   Test the server by running an HTTP request to it:
+   This will start the server. Test the server by running an HTTP request to it:
 
           curl 127.0.0.1:2424
 
-   This should return a nice BitMaelum logo.
+   This should return a nice BitMaelum logo and some info.
 
 4. Invite a new address to register on the server:
 
@@ -61,3 +67,5 @@ Set up your email account and register it to your mail server:
 4. Read your email:
 
         ./bm-client read <address\!>
+
+5. All done. You've just send and received your first BitMaelum message!
