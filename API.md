@@ -25,7 +25,7 @@ To authenticate, please see below.
         GET     /account/<hash>/box/<box>
             retrieves a (paginated) list of mail uuids and flags for this box
 
-        GET     /account/<hash>/box/<box>?flags=unseen
+        GET     /account/<hash>/box/<box>/new?since=<timestamp>
             retrieves a (paginated) list of mail uuids and flags for this box, where the flag "unseen" has been set.
 
         POST    /account/<hash>/message/box/<box>/<uuid>/flag/<flag>
