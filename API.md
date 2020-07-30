@@ -46,6 +46,27 @@ To authenticate, please see below.
         GET     /account/<hash>/message/box/<box>/<uuid>/attachment/<id>
             retrieve the given attachment of a specific message
 
+
+## Contacts
+
+       GET     /account/<hash>/contacts
+           Retrieves all contacts
+       POST    /account/<hash>/contacts
+           Creates a new contact
+       DELETE  /account/<hash>/contact/<contact>
+           Remove contact, also removed from contact groups if any
+       PUT     /account/<hash>/contact/<contact>
+           Update contact
+
+       GET     /account/<hash>/contactgroups
+           Retrieve all contact groups
+       POST    /account/<hash>/contactgroup
+           Creates new contact group
+       PUT     /account/<hash>/contactgroup/<group>/<contact>
+           Adds a contact to a contact group
+       DELETE  /account/<hash>/contactgorup/<group>/<contact>
+           REmove a contact from a contact group
+
 ## Authentication
 Authentication works via JWT tokens added to the `Authorization` header on each request.
 
