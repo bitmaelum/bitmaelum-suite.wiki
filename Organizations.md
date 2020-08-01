@@ -2,9 +2,12 @@ Organizations are the last part of an address.
 
 An organization can be accessed the same way as a regular account, but with just a @ in front:
   
-  @microsoft!
-  @apple!
-  @facebook! 
+  bitmaelum@microsoft!
+  bitmaelum@apple!
+  bitmaelum@facebook! 
+
+This address holds all the organisation information. For instance, if you are allowed to actually register, if you may register from another domain etc.
+
 
 An organization should be verifiable. For instance, by signing the organisation account with a X509 certificate of the domain.
 
