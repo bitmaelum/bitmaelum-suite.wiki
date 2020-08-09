@@ -1,10 +1,20 @@
-Finding the server and client configuration:
+Finding the server configuration:
 
-1. If -c or --config is set, use this file
-2. check if `./server-config.yml` is set 
-3. check if `~/.bitmaelum/server-config.yml`
-4. check if `/etc/bitmaelum/server-config.yml`
-5. Error
+1.  If -c or --config is set, use this file
+2. check if env BITMAELUM_SERVER_CONFIG is set.
+3. check if `./server-config.yml` is set 
+4. unix: check for`/etc/bitmaelum/server-config.yml`
+5. windows: check for "%ProgramData%/BitMaelum/etc/bitmaelum/server-config.yml"
+6. Error
+
+Finding the client configuration:
+
+1.  If -c or --config is set, use this file
+2. check if env BITMAELUM_CLIENT_CONFIG is set.
+3. check if `./client-config.yml` is set 
+4. unix: check for`/etc/bitmaelum/client-config.yml`
+5. windows: check for "%ProgramData%/BitMaelum/etc/bitmaelum/client-config.yml"
+6. Error
 
 
 # Files and paths
