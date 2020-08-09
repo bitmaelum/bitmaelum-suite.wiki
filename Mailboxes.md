@@ -1,12 +1,9 @@
 Currently, mailboxes are plaintext.
 
-We can change this:
-  - box-info will be encrypted (description etc)
-  - root boxes will get a number. 3 boxes are always present:
-     - box 1: inbox
-     - box 2: send
-     - box 3: trash
-  - sub boxes will be prefixed by box-number and additional number. So  inbox -> todo  will become  1.3
+boxes are numbered. Everything below 100 are mandatory boxes and cannot be removed.
+Everything above, including 100, are user boxes and can be removed by the user.
+
+Box information should be stored encrypted. For this we might be able to use the [store](store) for this.
 
 ---
 
