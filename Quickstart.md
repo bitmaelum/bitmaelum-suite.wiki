@@ -1,4 +1,4 @@
-# Tutorial on how to setup your BitMealum server and client.
+# Tutorial on how to set up your BitMealum server and client.
 <small>(still much in progress, so not everything works already)</small>
 
 ## On a server with a public IP
@@ -23,7 +23,7 @@
 
       ./bm-config letsencrypt 
 
-   Note that for letsencrypt you need to have an open port 80 to the outside world. This most likely means you need root permission as well. It's possible setup a proxy to a non-privileged port and use the `-p` option.
+   Note that for LetsEncrypt you need to have an open port 80 to the outside world. This most likely means you need root permission as well. It's possible to setup a proxy to a non-privileged port and use the `-p` option.
 
 3. Run the mail server:
   
@@ -59,7 +59,7 @@ Set up your email account and register it to your mail server:
 
 3. Send out a test email to the global bouncer to see if things work:
 
-        ./bm-client send --from "<address\!>" --to "hello@bitmealum\!" \
+        ./bm-client send --from "<address\!>" --to "hello@bitmaelum\!" \
           --subject "New account created"
 
    This will return a lovely message back to your address.
@@ -68,4 +68,4 @@ Set up your email account and register it to your mail server:
 
         ./bm-client read <address\!>
 
-5. All done. You've just send and received your first BitMaelum message!
+5. All done. You've just sent and received your first BitMaelum message!
