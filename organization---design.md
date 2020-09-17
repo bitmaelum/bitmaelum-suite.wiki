@@ -49,16 +49,14 @@ create and register organisation:
 	  
 	  signature(address-hash) with private key
 	  
-    The key server will check the following:
+The key server will check the following:
 
-       - is the signature of the address-hash correct for this public key (this will be a dummy check on an account creation, as there is no public key yet, and we do not use the public key the user has sent with)
-      - does the hash of org-id, plus hash of user-id combined make up the address-hash. If so, we can safely say that this is the actual organisation for this user.
-
-	  - if the pow correct?
-	  - create a signature-token with all info (org's pk, hash address, routing info), and check if it matches 
-	    the one send. If so, we know this organisation has allowed this user (question: is there any way to spoof this? What if we send somehow a fake organisation id? I don't think this is possible, as that would change the hash of the address as well)
+ - is the signature of the address-hash correct for this public key (this will be a dummy check on an account creation, as there is no public key yet, and we do not use the public key the user has sent with)
+ - does the hash of org-id, plus hash of user-id combined make up the address-hash. If so, we can safely say that this is the actual organisation for this user.
+ - if the pow correct?
+ - create a signature-token with all info (org's pk, hash address, routing info), and check if it matches the one send. If so, we know this organisation has allowed this user (question: is there any way to spoof this? What if we send somehow a fake organisation id? I don't think this is possible, as that would change the hash of the address as well)
 	  
-      if we update or delete the key, we can only do so if the signature of the address-hash matches the public key currently on record. Only if this is true, we can update key data. This is to ensure that nobody else than the owner of the private key can change data.
+if we update or delete the key, we can only do so if the signature of the address-hash matches the public key currently on record. Only if this is true, we can update key data. This is to ensure that nobody else than the owner of the private key can change data.
 	  
 	  
 	  
