@@ -1,10 +1,10 @@
 Current info stored on the keyserver:
 
 	{
-		address-hash 		(sha256(sha256(user) + "@" + sha256(org))
-		routing  			(where is this account hosted)	
-		public_key 			(the public key of the account)
-		proof  				(a proof-of-work that proofs that an account has done some work before creation)
+		address-hash 		(sha256(sha256(user) + sha256(org))
+		routing  		(where is this account hosted)	
+		public_key 		(the public key of the account)
+		proof  			(a proof-of-work that proofs that an account has done some work before creation)
 		serial number		(a number that changes on each update)
 	}
 
@@ -18,13 +18,11 @@ Current info stored on the keyserver:
 ## Step 1:
 create and register organisation:
 	
-	address-hash:	sha256(sha256("") + "@" + sha256(org))
+	address-hash:	sha256(sha256("") + sha256(org))
 	routing:		IP/Host
 	public_key:		RSA 4096 public key
 		
 		
-> note: we use a @ in between to make sure we can separate `user!` and organisation `@user!` In the first we hash `user@`, in the latter, we hash `@user`.
-
 	
 ## Step 2:
 - john asks `acme-inc!` to create an account (`john@acme-inc!`) on server X. 
@@ -42,7 +40,7 @@ create and register organisation:
 - The mailserver will create the account on the server
 - Once successfully created, the **mail CLIENT** will send the account info to the key server:
 		  
-	  address-hash: sha256(sha256("john") + "@" + sha256("acme-inc"))
+	  address-hash: sha256(sha256("john") + sha256("acme-inc"))
 	  signature-token: invitation token
 	  pub-key: <public key of john>
 	  org-id: hash of the organisation
