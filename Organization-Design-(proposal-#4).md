@@ -126,6 +126,37 @@ user `alice@acme-inc!` sends an email to `bob!`.
   3. The message will be sent to the routing mail server of `alice@acme-inc!`, asking it to send the message to the hash of `bob!`. The mail-server, and any other mail-servers in between, including the target mail server, will NOT know anything about the sender and the recipient.
   4. When `bob!` fetch and decrypt their messages it will see that there is a special field `organization`. So his mail client will ask the keyserver for the information about `organization` and it will return `organization` and `organization_signature`. At this point it will verify the organization signature sent on the mail by using the public key stored on the keyserver and all the verifications methods. It will show a green mark for every verification that matches and a red mark for any that doesn't.
 
+# Mailservers communication
+In order to avoid direct connections from (bad)mail-clients to mailservers we need to verify the authenticity of the server that is sending the message. Since all the mailserver should be registered on the keyserver (on the routing database) a mailserver should add a header to verify it comes from the server linked to the account. 
+
+```
+address_db
+{
+  address-hash: (sha256(sha256("alice") + sha256(""))
+  routing: 12345678
+  public_key: whatever...
+}
+{
+  address-hash: (sha256(sha256("bob") + sha256(""))
+  routing: 87654321
+  public_key: whatever...
+}
+```
+```
+routing_db
+{
+  routing_id: 12345678
+  public_key: whatever...
+}
+{
+  routing_id: 87654321
+  public_key: whatever...
+}
+```
+
+ 1. `alice!` send a message to `bob!`. In order to do so it delivers the message to her server linked to the routing-id `12345678`.
+ 2. The server `12345678` will sign the whole message with its private-key and it will add a header called `server_signature` with the hashed signature.
+ 3. The server at `87654321` will receive a message coming from `alice!`. It will ask the keyserver for the routing-id of `alice!` and it will verify that the `server_signature` matches the public_key of `alice!`'s server `12345678` before accepting the message.
 
 
 # Questions to be asked:
