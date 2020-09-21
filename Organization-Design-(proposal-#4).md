@@ -157,6 +157,7 @@ routing_db
  1. `alice!` send a message to `bob!`. In order to do so it delivers the message to her server linked to the routing-id `12345678`.
  2. The server `12345678` will sign the whole message with its private-key and it will add a header called `server_signature` with the hashed signature.
  3. The server at `87654321` will receive a message coming from `alice!`. It will ask the keyserver for the routing-id of `alice!` and it will verify that the `server_signature` matches the public_key of `alice!`'s server `12345678` before accepting the message.
+ 4. When doing proxying the mailservers in between can see that the `server_signature` is already there and pass it to the next server without altering it. This way the final mailserver can verify that the mail is coming from the original mailserver.
 
 
 # Questions to be asked:
