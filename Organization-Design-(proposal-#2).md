@@ -20,17 +20,6 @@ addresses db:
 	}
 ```
 
-organisations db:
-```
-	{
-		domain 	 		(string)
-		public_key 		(the public key of the organization)
-		proof  			(a proof-of-work that proofs that an organization has done some work before creation)
-		serial number		(a number that changes on each update)
-	}
-```
-
-
 
 
 # Steps to setup an organisation / account:
@@ -38,15 +27,6 @@ organisations db:
 
 ## Step 1:
 Generate a public/private keypair for the organisation. Create a TXT DNS record ```bitmaelum```? on organisation domain and store public key there.
-Ask to the keyserver to register this information
-
-```
-{
-	domain: 		dns name of the organisation
-	public_key:		RSA 4096 public key
-}
-```	
-Keyserver will check the TXT record for the domain to check if it matches the public key sent before registering the info on the db.
 	
 ## Step 2:
 - john asks `acme-inc!` to create an account (`john@acme-inc!`) on server X. 
@@ -96,7 +76,7 @@ user `alice@acme-inc!` sends an email to `bob!`.
 	
   - First, the mail client will look up the address for the hash `bob!`. It will return a public key & routing info. The public key is used to encrypt the message (actually, it encrypts a key that encrypts the message), so only the private key of `bob!` can decrypt it.
   - Secondly, the message will be sent to the routing mail server of `alice@acme-inc!`, asking it to send the message to the hash of `bob!`. The mail-server, and any other mail-servers in between, including the target mail server, will NOT know anything about the sender and the recipient (_except for the organisation domain name in this case, since it's public info_).
-  - Thirdly, when `bob!` fetch their messages, his mail client will ask the keyserver for the information about `alice@acme-inc` and it will return `organisation` and `organisation_signature`. It will verify that `organisation_signature` is correct by computing the signature. If it's correct it will flag the message as verified coming from the organisation domain name. If it's not correct a warning should alert the user.
+  - Thirdly, when `bob!` fetch their messages, his mail client will ask the keyserver for the information about `alice@acme-inc` and it will return `organisation` and `organisation_signature`. It will verify that `organisation_signature` is correct by computing the signature using the public key of the `organisation` from the domain name DNS TXT record. If it's correct it will flag the message as verified coming from the organisation domain name. If it's not correct a warning should alert the user.
 
 # In summary
  - This system will allow any address to be linked to an organization. We can link `alice!` to organisation `acme-inc` if `acme-inc` allows us to.
