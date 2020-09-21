@@ -3,7 +3,7 @@ In this proposal I'll try to document how an organisation is created and how an 
 This is done this way for several reasons:
  - It's simpler.
  - Keyserver needs to be as simple as possible, it will only store the info we ask for, leveraging all the verifications (except for the org creation) to the clients.
- - On proposal #1 since everything is hashed the keyserver doesn't know the actual organisation name so there is no way to verify real organisation ownership. This is solved by using DNS system.
+ - On [proposal #1](Organization-Design-(proposal-%231)) since everything is hashed the keyserver doesn't know the actual organisation name so there is no way to verify real organisation ownership. This is solved by using DNS system.
 
 Info stored on the keyserver:
 
