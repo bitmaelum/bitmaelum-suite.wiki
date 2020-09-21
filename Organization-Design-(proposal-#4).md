@@ -170,14 +170,14 @@ Not only the signature of the actual account is valid, also the signature of the
 
 Q: could we have a default route for organisations, so we don't have to change all addresses when an organisation moves?
 
-A: In theory: when we send a message, we know the organisation. WE could add this to the message routing (but rather not), but this would allow the mailserver to check the keyserver account. If the routing is empty (or 0.0.0.0 for instance), it can fall back to the organisation ID's route. This means a double lookup (which is ok I think).
+A: ~~In theory: when we send a message, we know the organisation. WE could add this to the message routing (but rather not), but this would allow the mailserver to check the keyserver account. If the routing is empty (or 0.0.0.0 for instance), it can fall back to the organisation ID's route. This means a double lookup (which is ok I think).~~ By using routing database this should be addressed.
 
 
 Who needs to know organisational information:
   - the sender of a message
     The sender of the message knows the organisation. Nothing is really needed from this, as we use the plaintext address.
   - sending mailserver
-    The sending server only receives a header file with routing info to the recipient hash. If we allow "0.0.0.0", as fallback route, we will fetch the organisation hash from the keyserver, to fetch the default route from the organisation. Inside the message, there is no information about organisations needed.
+    The sending server only receives a header file with routing info to the recipient hash. ~~If we allow "0.0.0.0", as fallback route, we will fetch the organisation hash from the keyserver, to fetch the default route from the organisation.~~ Inside the message, there is no information about organisations needed.
   - proxying mailservers
     Proxying mailservers are not implemented yet.
   - receiving mailserver
@@ -187,5 +187,5 @@ Who needs to know organisational information:
   - key-server
     The key server needs to know the organisation, as it needs to check:
       - does the organisation exist (we need to have an organisation before we can add users to it (would make things easier in the future))
-      - does the organisation allow this user account on this specific mail server?
-        This is checked through the signature/invitation token system. For this to work we need to upload both the organisation hash and the user hash for validation, but we only need to store the organisation hash for fallback routes.
+      - ~~does the organisation allow this user account on this specific mail server?~~
+        ~~This is checked through the signature/invitation token system. For this to work we need to upload both the organisation hash and the user hash for validation, but we only need to store the organisation hash for fallback routes.~~
