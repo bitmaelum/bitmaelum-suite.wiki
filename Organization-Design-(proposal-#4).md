@@ -16,10 +16,9 @@ addresses database
 organizations database
 ```
 	{
-		organization-hash 	(sha256(sha256("") + sha256(org))
+		organization-hash 	(sha256(sha256(org))
 		public_key 		(the public key of the account)
-		name			(the display name of the organisation)
-		proof  			(a proof-of-work that proofs that an account has done some work before creation)
+		proof  			(a proof-of-work that proofs that an organisation has done some work before creation)
 		serial number		(a number that changes on each update)
 	}
 ```
@@ -27,7 +26,7 @@ organizations database
 routing database
 ```
 	{
-		routing-id 		(sha256(public_key))
+		routing-id 		(sha256(uuid))
 		routing  		(IP/Host/Onion?)	
 		public_key 		(the public key of the server)
 		proof  			(a proof-of-work that proofs that an account has done some work before creation)
