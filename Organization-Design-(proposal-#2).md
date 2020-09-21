@@ -2,7 +2,7 @@ In this proposal I'll try to document how an organisation is created and how an 
 
 This is done this way for several reasons:
  - It's simpler.
- - Keyserver needs to be as simple as possible, it will only store the info we ask for, leveraging all the verifications (except for the org creation) to the clients.
+ - Keyserver needs to be as simple as possible, it will only store the info we ask for, leveraging all the verifications to the clients.
  - On [proposal #1](Organization-Design-(proposal-%231)) since everything is hashed the keyserver doesn't know the actual organisation name so there is no way to verify real organisation ownership. This is solved by using DNS system.
 
 Info stored on the keyserver:
@@ -84,3 +84,4 @@ user `alice@acme-inc!` sends an email to `bob!`.
 
 # Drawbacks
  - Since organisations need to be verified there is public information revealed where you may know that an address belongs to a specific organisation domain name.
+ - Addresses can only be linked to one organisation... (is this a problem?) we could store `organisation` and `organisation_signature` as an array so the address can be linked to several organisations (domains).
