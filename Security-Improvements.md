@@ -30,7 +30,7 @@ We can generate a bunch of prekeys signed with our private key (similar to what 
 
 `alice!` wants to send a message to `bob!`
 
-`alice!` asks to the `bob!` keyserver for a prekey
+`alice!` asks to `bob!`'s keyserver for a prekey
 
 `alice!` verify that prekey signature with the public key of `bob!`
 
