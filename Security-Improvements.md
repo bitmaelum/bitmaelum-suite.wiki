@@ -41,13 +41,10 @@ A prekey is a key generated beforehand to establish encrypted communication. It 
 
 ### Problems that need solution for this system to work
 
-1.- Multiple clients problem
-When using signed prekeys some client in possession with the master key needs to generate and send those prekeys to the keyserver. However we could have several clients to access our messages. So either we need a form of syncing our prekeys between our clients or we could generate the prekeys deterministically so all the clients will generate the same ones.
-
+1. **Multiple clients problem:** When using signed prekeys some client in possession with the master key needs to generate and send those prekeys to the keyserver. However we could have several clients to access our messages. So either we need a form of syncing our prekeys between our clients or we could generate the prekeys deterministically so all the clients will generate the same ones. 
 In fact it would be good to generate deterministically the master key and the prekeys by generating a seed that we can keep safe to setup new clients based on that seed.
 
-2.- Messages in the server
-Encrypting messages with different keys will have the problem that we will be unable to decrypt the server messages if we remove those prekeys. ~~So we need to think if we should keep all the prekeys stored on the client vault permanently or not...~~
+2. **Messages in the server:** Encrypting messages with different keys will have the problem that we will be unable to decrypt the server messages if we remove those prekeys. ~~So we need to think if we should keep all the prekeys stored on the client vault permanently or not...~~
 Now that I think of it if we generate the keys deterministically there is no need to store the keys since we can regenerate them based on the seed and the time... So we could access all the messages in the server at any point in time. Sweet!
 
 ## Deniable Encryption
