@@ -29,9 +29,13 @@ In order to fix this problem and achieve forward secrecy, every message needs to
 We can generate a bunch of prekeys signed with our private key (similar to what Signal does) and send them to our keyserver. So the system will work like this:
 
 `alice!` wants to send a message to `bob!`
+
 `alice!` asks to the `bob!` keyserver for a prekey
+
 `alice!` verify that prekey signature with the public key of `bob!`
+
 `alice!` encrypts the message with the prekey and sign the message with her master private key
+
 `alice!` sends the message
 
 In some systems (like Signal) the prekey is only used once, however, in order to keep it simple, we could have a prekey per day. So we will generate and send, for instance, 7 prekeys to the keyserver for the next week, and every prekey is valid for each day. So if the prekey is leaked only the messages of "today" can be decrypted.
