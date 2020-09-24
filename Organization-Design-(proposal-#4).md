@@ -73,7 +73,7 @@ Other methods of validation could be added at a later stage.
 
 ## Step 2:
 - john asks `acme-inc!` to create an account (`john@acme-inc!`) on server X. 
-- acme-inc creates an invitation token: `base64(sha256(sign(hash(john@acme-inc!) + route-id))`
+- acme-inc creates an invitation token: `base64(sha256(sign(hash(john@acme-inc!) + route-id + timestamp)) + ":" + timestamp`
 	
 ## Step 3:
 - John uses the invitation token to register onto server X.
