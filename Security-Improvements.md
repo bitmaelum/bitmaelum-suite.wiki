@@ -32,7 +32,7 @@ We can generate a bunch of prekeys signed with our private key (similar to what 
 
 `alice!` asks to `bob!`'s keyserver for a prekey
 
-`alice!` verify that prekey signature with the public key of `bob!`
+`alice!` verify that prekey signature with the master public key of `bob!`
 
 `alice!` encrypts the message with the prekey and sign the message with her master private key
 
