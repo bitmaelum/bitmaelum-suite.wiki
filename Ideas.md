@@ -130,3 +130,10 @@ You can, however, create:  `my-phishing-bank!` regular address.
 # Setting up webhooks
 It should be fairly easy to setup webhooks based on events on your account. For instance, when a message is received. See Webhooks
 
+
+
+
+# Receiving while sending
+When sending a large message (for instance, a large number of attachments), you can send the header and catalog first. This is the only thing needed for a reciepient in order to start viewing the mail. So it can send the H & C to the recipient. The recipient can view this info (maybe with some message blocks as well).. and will be notified that an attachment is not yet available.
+
+Maybe we could also do pulls as well?
