@@ -10,81 +10,56 @@ In our system, there is no such thing as DNS, as we don't use domain-name system
 
 We want to see if we can leverage a DHT system like Kademlia for this. For now, we use a centralized 🤦 system instead.
 
-This is running on https://resolver.bitmaelum.nl.
+This is running on https://resolver.bitmaelum.com.
 
 ## Fetching resolve information
 
-     GET https://resolver.bitmaelum.com/<sha256 of address>
+     GET https://resolver.bitmaelum.com/address/<sha256 of address>
 
 This will return something like this:
 
      {
-     "hash": "68ff90bd7573ab2517249ee9ff51315e662541f5cedde9472a7bc9a3a9b73e17", 
-     "public_key": "-----BEGIN RSA PUBLIC KEY----- 
-                    MIICCgKCAgEAp0klq8XpTOKRocPsF40G/ibEBhlsBYAcRcu08sFAYhJGmuzjcRDz
-                    xpZ+DhytPWM2CSiZEhVCMV1xOchSQOc4hnMsGkdNgzcQ5ddRkM3T0LP+5H6KA9WM
-                    J08LCbDyu+CLOED80wSturDf94mCs3P9W0Fj8eQ838y+hTKJWBvDAV1/aO/RQKaQ
-                    sWyM3QpYUo9+Upb54rJQtQBDCBcjRoLASQvNd1atgTzIT+s9XbK7xf7rOlZxsSIy
-                    zTI1D5LTrkfCon1+iV+B0v1UAu2KGe8+ZXPkj7C5nTaxYDmcYalfzw197WQ7EW43
-                    FEkuFmhGSJUlanKQwSNdPnJ/3KXGrPttEASHMZ+rIzrSeeU4sbzuJ7zFZ3Y/kBK4
-                    ZQ3eqmTOTajYqeaLVOuw25l+NOTcUDAL7imHswMTLQaDov6SQpFGlRZNO9TOaVg+
-                    bCRR5fTevCIeJ2wCLnBwwDueY3jp/7fEDDEL9HmeWLDcEhaEL259/VCI3Q+vnZqr
-                    2PLliX/IYpX7qB8vr80BasWiIGfAOi1GSTdvpxOoeFe/CSguwTk3TKTEryEt+7Z/
-                    wldJF3noOcuwLlCArYeYplzd2aaHEfQAG9IUZ6pLFJhFkggFisbsB8JUH5gL2SQX
-                    MDgB/Om+IO/05IodJ/E+FB2vOgxIi2FKeQore+fr6XEri2gBXfLzLY8CAwEAAQ==
-                    -----END RSA PUBLIC KEY-----", 
-     "address": "bitmaelum.mydomain.org"
+       "hash": "68ff90bd7573ab2517249ee9ff51315e662541f5cedde9472a7bc9a3a9b73e17", 
+       "public_key": "rsa MIICCgKCAgEAp0klq8XpTOK....RocPsF40G/ibEBhlsBYAcRcu08sFAYhJGmuzjcRDz",
+       "routing_id": "24cacf5004bf68ae9daad19a5bba391d85ad1cb0b31366e89aec86fad0ab16cb"
+       "serial_number": "7171239732187770122"
      }
 
-This way we can simply resolve the mailserver for the given (hashed) address AND have its public key as well so we don't need to query this directly from the mailserver (we could if we want).
+This tells us that this account is located at the server found in routing ID `24cacf....`.
 
-It's possible to add multiple addresses in the address list, this way we can specify multiple servers that each handle the same message. Each of the servers MUST be able to handle the message. It's the mail servers job to make sure that the given email ends up at the correct mailbox from the recipient.
+To figure out the actual server, we need to fetch the routing as well:
+
+     GET /routing/24cacf5004bf68ae9daad19a5bba391d85ad1cb0b31366e89aec86fad0ab16cb
+
+This will return the following:
+
+     {
+       "hash": "24cacf5004bf68ae9daad19a5bba391d85ad1cb0b31366e89aec86fad0ab16cb",
+       "public_key": "rsa MIIBIjANBgkq...AB",
+       "routing": "bitmaelum.example.org",
+       "serial_number": "7171239732187770122"
+     }
+
+There can be multiple routing systems. Irregular endpoints (like tor for instance are prefixed which is a future feature).
 
 ## Adding resolve information
 In order to add new information for an address, you need to send the following:
  
-   POST https://resolver.bitmaelum.com/<sha256>
+   POST https://resolver.bitmaelum.com/address/<sha256>
    
 with the following JSON body:
 
     {
-      "public_key": "-----BEGIN PUBLIC KEY-----
-                     MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxl9TRrcsVuUMa8yeDSKv
-                     LhHhnCFZ2q8P17GnSsywTHS3ZhuGCQSnV/TyuMmP1acX/4+4MdnFo0hd2qbUtKcE
-                     SYmYfEeIyn41Tvwi/YzTGSQ7hR1L085XrSy2CdvUg3nLbhDRSxusz4Hi+BpIEZ2J
-                     +52SmJiAFNpdwsPs4+YuX9gvYW+gX3Q4vFCECbP7a4Now3cY1+4gzOghk39gHtI6
-                     MuRayb7qE7VlitEPzwgjZ/G1XH3J+4n320FLmMRaYaiKdK7KdFePtLGzUX2CoW7t
-                     8WE7KPv7vIx4R+D3ADM11lFAFA16WcuQfv8APrXw/gX9h0RDUT2QhPRr5k1CbLhc
-                     GQIDAQAB
-                     -----END PUBLIC KEY-----",
-       "address": "https://bitmaelum.example.org/",
-       "signature": "cYf8K97F4TfNtl472Hl3nfbNV22RkXSCMToG7rn7KOjazRv8faa1LG4tytUuZ/Z0Srr0asUlPf8bxVQgZwDJtsRpwgcJuiimAOoi9eLa9zQO/tEBRWCiBxCk1OZP2s/Fz/yLtqoQPBE2lx4Z+t4tvw39kcajvXIuD47STpQgpEIZyLqUTriXSDR4xWeO2T4CP8PmC5JQ0BxXCX0h8Yyw9nS44Qobncqd+e5hh6ZuFEtWjdOLKmv1i/v1U+G9GB2CE69inC3l/tVJ+hWw47G/wTH8g0RitpHR/TW6Gr4YxjGGj19COnQVpQflt/y4tCwfvM+H3aOidTPoh+IhGbFpdA=="
-}
+      "public_key": "rsa MIIBIjANBgkqhkiG9w0BAQE.....FAAOCAQ8AMIIBCgKCAQEAxl9TRrcsVuUMa8yeDSKv",
+      "routing_id": "46346.....",
     }
 
-The signature is a RSA SHA256 signature based on the PRIVATE KEY of the address, with just the address as the message. The result must be BASE64 encoded.
+together with a `Authorization` header with a bearer token. This token is a private key signed block of data including the serial number and hash of the address you want to change. This way only the owner of the private key can change the information. Also, we can't do replay attacks as the serial number will change on every update.
 
-When the key is not present and the key must be added, we take the given information for truth (❓ can we do it another way?)
-
-## Changing resolve information
-Changing a key is the same as adding a key.
-
-The hash is checked with the public key that is found on one of the servers given in the address. Only if this matches, the key is updated.
 
 ## Deleting resolve information
 Deleting a key can be done through:
 
-   DELETE https://resolver.bitmaelum.org/<sha256>
+   DELETE https://resolver.bitmaelum.org/address/<sha256>
 
-with the following JSON body:
-
-    {
-       "signature": "cYf8K97F4TfNtl472Hl3nfbNV22RkXSCMToG7rn7KOjazRv8faa1LG4tytUuZ/Z0Srr0asUlPf8bxVQgZwDJtsRpwgcJuiimAOoi9eLa9zQO/tEBRWCiBxCk1OZP2s/Fz/yLtqoQPBE2lx4Z+t4tvw39kcajvXIuD47STpQgpEIZyLqUTriXSDR4xWeO2T4CP8PmC5JQ0BxXCX0h8Yyw9nS44Qobncqd+e5hh6ZuFEtWjdOLKmv1i/v1U+G9GB2CE69inC3l/tVJ+hWw47G/wTH8g0RitpHR/TW6Gr4YxjGGj19COnQVpQflt/y4tCwfvM+H3aOidTPoh+IhGbFpdA=="
-}
-    }
-
-The hash is checked with the public key that is found on one of the servers currently in the address. Only if this matches, the key is updated.
-
-
-## NOTE:
-NOTE: this means that when a server is not available (anymore), we cannot remove (or change) the key. Somehow, we need to be able to add, change and remove keys without any interference of mailservers. 
+Again, this only works with an authorization header. Note that removing from the resolver means the address is "free" for others to use.
