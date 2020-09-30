@@ -30,8 +30,8 @@ There are currently a few issues that we need to solve.
            pub-key: <....>
            pow: <....>
 
-    Can we "spoof" accounts this way? If I want to use  `foo@facebook!`, I can add the account hash, but since we know the organization, it will contact the organization prior to adding the key (which will probably fail).
-    If we don't add the organization data, the url we post to (hash(foo@facebook!)) will not match the constructed hash given from the data (sha256(sha256(foo)+sha256(Facebook)).
+ Can we "spoof" accounts this way? If I want to use  `foo@facebook!`, I can add the account hash, but since we know the organization, it will contact the organization prior to adding the key (which will probably fail).
+ If we don't add the organization data, the url we post to (hash(foo@facebook!)) will not match the constructed hash given from the data (sha256(sha256(foo)+sha256(Facebook)).
 
-    When no organization is present, we can skip the organization part and we can simply construct sha256(sha256(john)+sha256("")) 
+ When no organization is present, we can skip the organization part and we can simply construct sha256(sha256(john)+sha256("")) 
      
