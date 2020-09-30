@@ -101,6 +101,7 @@ what stops me from setting up my own mailserver and create the account `not-a-pi
 
 ~~What happens when an email account is deleted or retraced (person fired or moved to another company?)~~
 
+We are dealing with this with organisation tokens. An organisation generates a token that you must enter in order to register an organisation account. See proposal #4 for more information.
 
 # How can we start organizations?
 Organizations should have very high proof-of-work. It should take hours before an organization is created just to make sure we don't flood the network with organizations (TODO: what happens if it does? Does it matter?).
@@ -108,44 +109,24 @@ Organizations should have very high proof-of-work. It should take hours before a
 # Trust your organization
 Organizations should be able to be verified. For instance, how do we know that acme corp organization is indeed acme corp?
 
-One way would be through signing with the X509 certificate of the domain.
+~~One way would be through signing with the X509 certificate of the domain.~~
 
-The message client could then display the certificate name found in the cert(and maybe even domain name, but that should not really interesting)
+~~The message client could then display the certificate name found in the cert(and maybe even domain name, but that should not really interesting)~~
 
-This will leverage the certificate network of x509 certificates (could we even automatically generate certificates through AcmeProvider?)
+~~This will leverage the certificate network of x509 certificates (could we even automatically generate certificates through AcmeProvider?)~~
+We will use organisation validations for this. This can be either through DNS (_bitmaelum TXT record with hash of organisation), keybase or gpg (maybe others).
 
-
-Another way would be to use domain key system. By adding additional information in an organization, we can provide more info about 
-
-     /organisation/<hash>
-     {
-       "address": "@Example!"
-       "name": "My Organisation inc."
-       "url": "www.example.org"
-       "twitter": "@example"
-       "contact": "hello@example!"
-       "validated_by": {
-         "domain_key": {
-           "record": "example.bitmaelum.example.org"
-           "data": "Foobarbaz"
-         }
-       }
-     }
-
-
-This way, an organisation can be pinged/fingered for information including verification information. In the example above, this would mean it is validated through a domain_key DNS record that contains a private key encrypted hash of the given data (`Foobarbaz`).
-
-By using a "validated_by" system, we can add multiple ways to validate an organisation (through x509 certs, domain_key, others etc)
 
 # How to deal with double/fake accounts?
 Creating an account requires CPU effort. For every account that is available to the outside world, a proof-of-work should be completed. Mail servers can define how many bits of work are needed before an address is accepted.
 
 Accounts should be signed: we should always know for sure that the sender is actually the sender.
 
-TODO: Could an account be created called `not-a-spam@my-corporate-bank!` and send you phishing mails?
+Could an account be created called `not-a-spam@my-corporate-bank!` and send you phishing mails? No, since you cannot control the organisation.
+You can, however, create:  `my-phishing-bank!` regular address.
 
 
 
 # Setting up webhooks
-It should be fairly easy to setup webhooks based on events on your account. For instance, when a message is received.
+It should be fairly easy to setup webhooks based on events on your account. For instance, when a message is received. See Webhooks
 
