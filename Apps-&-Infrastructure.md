@@ -4,7 +4,7 @@ Finding the server configuration:
 2. check if env BITMAELUM_SERVER_CONFIG is set.
 3. check if `./server-config.yml` is set 
 4. unix: check for`/etc/bitmaelum/server-config.yml`
-5. windows: check for "%ProgramData%/BitMaelum/etc/bitmaelum/server-config.yml"
+5. windows: check for `"%ProgramData%/BitMaelum/etc/bitmaelum/server-config.yml"`
 6. Error
 
 Finding the client configuration:
@@ -13,7 +13,7 @@ Finding the client configuration:
 2. check if env BITMAELUM_CLIENT_CONFIG is set.
 3. check if `./client-config.yml` is set 
 4. unix: check for`/etc/bitmaelum/client-config.yml`
-5. windows: check for "%ProgramData%/BitMaelum/etc/bitmaelum/client-config.yml"
+5. windows: check for `"%ProgramData%/BitMaelum/etc/bitmaelum/client-config.yml"`
 6. Error
 
 
