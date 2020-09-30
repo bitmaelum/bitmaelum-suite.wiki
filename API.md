@@ -75,7 +75,7 @@ To authenticate, please see below.
 
 ## Store
     
-The store will be a system where we can add user-data from local and store it encrypted on the server. THis can be used to save things like configuration, box names etc
+The store will be a system where we can add user-data from local and store it encrypted on the server. This can be used to save things like configuration, box names etc
 
 ## Contacts
 
@@ -95,7 +95,7 @@ The store will be a system where we can add user-data from local and store it en
        PUT     /account/<hash>/contactgroup/<group>/<contact>
            Adds a contact to a contact group
        DELETE  /account/<hash>/contactgorup/<group>/<contact>
-           REmove a contact from a contact group
+           Remove a contact from a contact group
 
 ## Authentication
 Authentication works via JWT tokens added to the `Authorization` header on each request.
