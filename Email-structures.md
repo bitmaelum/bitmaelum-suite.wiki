@@ -7,12 +7,11 @@ The system internally should be pluggable. We have a single interface in which w
     .maildb/
         1d/                                                                                 # first two chars of the sha256 hash of the email address
             9A6E493390DA308F5A082E4DC4ABA11BC0B4C0829BB3DCE222897E8B3CCE3A/                 # Remainder of the sha256 hash of the email address
-                .keys.json                                                                 # Public keys for this account.                                                                          
+                .keys.json                                                                  # Public keys for this account.                                                                          
                 box-1/                                                                      # mail directories
-                    .info.json                                                              # Information about the mailbox. Like description and quota
                     9fe27f14-a30b-46c9-9303-060dbcbae92d/                                   # directory per email, consisting of email ID
                         header.json                                                         # header file of email (you need to have key for decoding catalog.json.enc)
-                        catalog.json.enc                                                    # encrypted catalog.json file (see below)
+                        catalog.json                                                        # encrypted catalog.json file (see below)
                         34e941f2-5e5f-4855-94a1-73572a5f8f29.enc                            # one or more blocks or files, based on ID from the catalog (encrypted, but not base64 encoded)
                         113c9c21-3319-4026-92d2-57181734410a.enc
                         504a2dfb-1231-4714-a5de-df6d184fbddc.enc
@@ -23,7 +22,7 @@ The system internally should be pluggable. We have a single interface in which w
 
 
 ## Message header file
-The message header file is an unencrypted file that allows mailservers to deal with incoming emails. It should contain 
+The message header file is an unencrypted file that allows mail servers to deal with incoming emails. It should contain 
 as little metadata as possible.
 
     {
