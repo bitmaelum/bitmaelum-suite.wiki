@@ -87,19 +87,19 @@ Let's assume we're AcmeCorp and have the following handle:
 
 what stops me from setting up my own mailserver and create the account `not-a-pishing-email-account@acmecorp!`?
 
-Theoretically, nothing, so we should be able to make sure that we cannot do this. One way maybe could be to have a "postmaster@acmecorp" account on each organization. Since this is a special address, we can fetch information, like its public key, but also organization information.
+~~Theoretically, nothing, so we should be able to make sure that we cannot do this. One way maybe could be to have a "postmaster@acmecorp" account on each organization. Since this is a special address, we can fetch information, like its public key, but also organization information.~~
 
-We could let `postmaster@acmecorp!` SIGN any accounts from `@acmecorp` domain. If not signed, it cannot be used for sending and receiving.
+~~We could let `postmaster@acmecorp!` SIGN any accounts from `@acmecorp` domain. If not signed, it cannot be used for sending and receiving.~~
 
-TODO: how would signing work? Is this just another call to the mailserver:
+~~TODO: how would signing work? Is this just another call to the mailserver:~~
 
-     /organisation/<hash:@acmecorp!>/enrol/<user>/<token>
+~~     /organisation/<hash:@acmecorp!>/enrol/<user>/<token>~~
 
-Only users that are explicitly invited with a token are allowed to create this account.
+~~Only users that are explicitly invited with a token are allowed to create this account.~~
 
-hostile mail-servers: how do we know the organisation did this? Maybe the organisation signs each account with their private key, so we can use the organisation's public key to validate if it's a legal user.
+~~hostile mail-servers: how do we know the organisation did this? Maybe the organisation signs each account with their private key, so we can use the organisation's public key to validate if it's a legal user.~~
 
-What happens when an email account is deleted or retraced (person fired or moved to another company?) 
+~~What happens when an email account is deleted or retraced (person fired or moved to another company?)~~
 
 
 # How can we start organizations?
