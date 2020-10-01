@@ -17,6 +17,13 @@ RSA can be used for encryption and signing. It would be nice if we can use separ
     - we can decrypt each blob of each message
  - Exposing a public key by itself means you need to know the actual email address. The only unencrypted email address reference is a SHA256 sum. 
 
+# Issues we are aware of
+We are aware, and still trying to figure out solutions to the following problems:
+
+## Perfect forward secrecy
+Since all messages are encrypted with the recipients public key, we cannot guarantee perfect forwarding secrecy. Since these messages are communicated without a direct channel betweeen the sender and recipient, we cannot use systems like DiffieHelman to exchange temporary session keys. 
+
+
 # What and how are things encrypted?
 Encryption works the following way:
 
