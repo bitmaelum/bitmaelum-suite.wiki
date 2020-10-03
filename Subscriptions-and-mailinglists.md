@@ -27,7 +27,7 @@ The subscription works as follows:
 
 Through bm-client:
 
-   $ ./bm-client subscribe --address 'john!' --mailing 697592e4c24a313ed2a5794856d776784378642c1464411f9f6d7fce7f6df1ba  --until 30 days
+     $ ./bm-client subscribe --address 'john!' --mailing 697592e4c24a313ed2a5794856d776784378642c1464411f9f6d7fce7f6df1ba  --until 30 days
 
 This will subscribe the account `john!` to the given mailing (hash), for a period of 30 days. After this period, the subscription becomes invalid.
 
@@ -89,3 +89,8 @@ Unsubscribing basically means that instead of directly allowing to send mail, th
 Personalizing mailings will be a bit of a problem: since the content is stored in blocks, and is encrypted only once, they are never different. This is actually a "good thing"(TM): it's not possible to add unique tracking pixels and such for mails this way.
 
 A user still can get a variation of the mailing by reading either an "HTML" block, "text" block, or anything else...
+
+
+# Questions to answer
+
+Q: do we use mailing-hash as an first-class entity? Does it have their own key-resolver entry? Can we somehow send from a mailing-hash or do we need a specific user attached to it?
