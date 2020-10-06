@@ -97,3 +97,5 @@ A user still can get a variation of the mailing by reading either an "HTML" bloc
 Q: do we use mailing-hash as an first-class entity? Does it have their own key-resolver entry? Can we somehow send from a mailing-hash or do we need a specific user attached to it?
 
 Q: can we send/receive from mailinglists as well? 
+
+Q: How about proxy servers? Who does the proof-of-work in case the subscription check fails?
