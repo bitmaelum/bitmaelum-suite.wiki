@@ -16,8 +16,8 @@ The user (and the list owner) can remove a subscription ID from a mailing list.
 The subscription works as follows:
 
 - A user wants to subscribe to a certain mailing list.
-- The user generates a subscription ID, which is sent to its own mail server and to the mailing list mail server.
-- The recipient will be notified of the subscription ID (or can retrieve a list of subscriptions from their own server).
+- The user generates a subscription ID, which is sent to its own mail server and to the mailing list mail server. This is done via signed data with the user's private key for authentication.
+- The recipient will be notified of the subscription ID (or can retrieve a list of subscriptions from their own server). We need a way to send the information to the recipient. Either this is done by the mailserver, or by the client itself.
 - If a list owner wants to send out mail, it will not only use the recipient's address but also their subscription ID.
 - When the mail server sends the message to the recipient, the recipient mail server will check the tuple: <sender hash, recipient hash, subscription id>. 
 - If this tuple is valid and known on the server, then no proof of work is needed and the mail can be sent immediately.
@@ -33,7 +33,7 @@ This will subscribe the account `john!` to the given mailing (hash), for a perio
 
 Underwater, it works the following way:
 
-Step 1: Find out where the mailing list resides (maybe a mailinglist is part of the key resolver??)
+Step 1: Find out where the mailing list resides (maybe a mailing list is part of the key resolver??)
 
 The user requests a subscription to a specific mailing list:
 
@@ -45,7 +45,7 @@ The user requests a subscription to a specific mailing list:
        subscription-id: <uuid>
        subscriber: <hash of subscriber address>
        valid_until: <timestamp>
-       signature: sig(hash(subscriber, uuid, timestamp), pubkey of subscriber)
+       signature: sig(hash(subscriber, uuid, timestamp), privkey of subscriber)
     }
 
 Then, the user adds the subscription id also to its own server/account:
@@ -58,10 +58,11 @@ Then, the user adds the subscription id also to its own server/account:
        subscription-id: <uuid>
        subscriber: <hash of subscriber address>
        valid_until: <timestamp>
-       signature: sig(hash(subscriber, uuid, timestamp), pubkey of subscriber)
+       signature: sig(hash(subscriber, uuid, timestamp), privkey of subscriber)
     }
 
-This will create the tuple (mailing:recipient:subscription), so it can be used by the mailing list
+This will create the tuple (mailing:recipient:subscription), so it can be used by the mailing list.
+
 
 
 Finding all your mailing lists:
@@ -94,3 +95,5 @@ A user still can get a variation of the mailing by reading either an "HTML" bloc
 # Questions to answer
 
 Q: do we use mailing-hash as an first-class entity? Does it have their own key-resolver entry? Can we somehow send from a mailing-hash or do we need a specific user attached to it?
+
+Q: can we send/receive from mailinglists as well? 
