@@ -27,15 +27,12 @@ as little metadata as possible.
 
     {
       "from": {
-        "sha256": "1db14ca62f80ce8c77ae749ddf04e2d4077451db9f701f3bd37dec1dc950c76b"
-        "public_key": "-----BEGIN PUBLIC KEY-----MIICCgKCAgEA1ANJCd79pIdlNNbUsNKqLHsLPzETkw/gnDFFpHgnYsUCvPO+P68c35QiTgVu+rwuLz8koxHFpbFEmMecqTbUdweNi7MeerYK07HG6L7MB9y/HzJ7Ig9eYvZXcErGh3R5fDq7aJSdp9arHbuL0PyNti5qoUrUBC5mCVdcvlg+7V19sX/2nG3DQ3gXOAIV1gMGhOww7w+sRtYU/sFZYIQY0S3HofkwhE7zsI9ARjHYW6aPcsevK/fnKHArry+SxscLxEN50Jd6QPgXREjN6Z/2HWxBIME5Mr+xaprA/YwS+MDsEY9AXMwDoAUywB7E0GWayD+QPYhxaBTzwIqKpLSmUH9/S6Q/g64n7taMSnrw4VEDH8Q1rO8p8ryutvZTuTFd4KvJOUsekpFE9UGNghm737AcgdJSXSu8tRj1putbfTgeAGm4SsiIrYUarXFUcxCPk2RAo+MD1FFj462nXD3Q4dtDZAh6+4jJhsvJKL8YxUXMHTWC7Wh69v/tLzfnGwzZSf/HDwVbI+GTYiDrAjsXlJgBqhdLBcSWYFT/weYKuzHjS+7LvfxvXQ7kH4X9fs0jUIJVIRU7Cj8YSt1JGiKUtyQY+RvSYl/HOSflx2/OeXtpZhVeLzQtGckzkUOaSJCJg7dj9JvdlnwVle3UEd1mFVvVWdfREVQ5PRVIbPxsfjkCAwEAAQ==-----END PUBLIC KEY-----"
-        "proof_of_work": {
-          "bits": 20,
-          "proof": 396056
-        }
+        "address": "1db14ca62f80ce8c77ae749ddf04e2d4077451db9f701f3bd37dec1dc950c76b"
+        "public_key": "rsa MIICCgK....wuLz8koxHFpbFEmMecqTbUdweNi7MeerYK07HG6L7MB9y/HzJ7Ig9eYvZXcErGh3R5fDq7aJSdp9arHbuL0PyNti5qoUrUBC5mCVdcvlg+7V19sX"
+        "proof_of_work": "22$data$396056"
       },
       "to": {
-        "sha256": "19b14ca62f80ce8c77ae749ddf04e2d4077451db9f701f3bd37dec1dc950c76b",
+        "address": "19b14ca62f80ce8c77ae749ddf04e2d4077451db9f701f3bd37dec1dc950c76b",
       },
       "catalog": {
         "size": 1728,
@@ -43,26 +40,29 @@ as little metadata as possible.
           { "hash": "sha1", "value": "8b53323e62705215db067ad8f296f490a57b89cf" },
           { "hash": "sha256", "value": "61b0476f8e249c68bbaa14222de9f29f078133ff9d0b461d69b78f5a63f5b678" },
         ],
-        "crypto": "rsa+aes256"  
-        "encrypted_key": "hlyhaNEVfLfkHVCcexyMXGLRTGPaZElrj49ktvFFZf8eo/wvUJaG/Szt7+Bu7tJWRVnoyP2kldKl79ZrxtfmQOcXw1spJO8pjrqxy1ZM68KnawOW2jPqjNBexJER4ibkRF2ILWZplo4bumrvpfuX80HGZXeFCO7MP/SdUtyvxt/BMfJv4E/l+q/6YfP+apMvyPiEkwg4CaBRXhXhyB665L6BtKlFNI38Vg6jUaJ3SXYi0R7vGUmAfWBiuaI5G2nBw0i1IDZAu3dVundBE3PJsU48eyAt1JAEQ7I0rh3D9VfzCojRGM9pYxcQfGO0/lu0zinl+WTpSfNsOuzvg2MsSKXq5VTMJnNQv4tIYoEY68rOwa4XR//2s8FdfB2K84vWiNhrMOvPz4QqQ04yLq/4VrRB6L881JRpXEt7l7bcLPuQDyGBl8kq+k5ONpMfs/w/+WjySd8N/PGPyXBhnKWP9YnxpHbqZ+t1AyNj9bYdcyOqzUHQLk3/jAq0z7VTInYiV/vTztR2ZdKewm2Yfl1r4uH3Z7d/v6W+Vgy/DuONvF433Z9vAfuoWbtBM+qqzZuFZH6DWSFWicZkFYF50pN1rooafmycM9yemWkaOdN8tE/u26puOacH9R87stSjjNbdy9CXWy+ZJ7Jjj62o3SzfmbFeOi/24Vd0NfvMDpZkDjo="
-      }
+        "txid": "yB665L6BtKlFNI38Vg6jUaJ3SXYi0R7vGUmAfWBiuaI5G2nBw0i1IDZAu3dVundBE3PJsU48eyAt1JAEQ7I0r"  
+        "encrypted_key": "hlyhaNEVfLfkHVCcexyMXGLRTGPaZElrj49ktvFF..../Szt7+Bu7tJWRVno"
+      },
+      "sender_signature": "....."
     }
 
 
 ### explanation
 
-    from.sha256                     The SHA256 of the email address that sends the email
+    from.address                    The hashed email address that sends the message
     from.public_key                 The public key of this user (TODO: do we need this?)
-    from.proof_of_work.bits         How many bits of work has this proof done
-    from.proof_of_work.proof        The actual proof, taken by from.sha256 data
+    from.proof_of_work              Proof of work for the user account
+
     
-    to.sha256                       The SHA256 of the email address that received the email. This email box should exist on the server
+    to.address                      The hash of the address that receives the email. This email box should exist on the server
     
     catalog.size                    Size (in bytes) of the catalog file
     catalog.checksum[].hash         The hash method for the given checksum
     catalog.checksum[].value        Actual hash value for the whole catalog file
-    catalog.crypto                  The crypto used for encrypting the catalog file. Only "rsa+aes256gcm" is available for now.
-    catalog.encrypted_key           RSA encrypted 256-bit key. Encrypted with the public key of the receiver
+    catalog.txid                    The transaction ID
+    catalog.encrypted_key           Encrypted key to decrypt the catalog. Only the receiver is capable of using this key.
+    
+    sender_signature                The signature of the sending mail server.
 
 
 ## Message Catalog file
@@ -85,12 +85,11 @@ directly from the mail server.
 
     {
       "from": {
-        "email": "joshua!",
+        "address": "joshua!",
         "name": "Joshua Thijssen",
-        "organisation": "NoxLogic"
       },
       "to": {
-        "email": "info@seams-cms!",
+        "address": "info@seams-cms!",
         "name": "Seams-CMS"
       },
       "created_at": "2020-05-25T06:58:28+00:00",
@@ -195,11 +194,10 @@ directly from the mail server.
 
 ### explanation
 
-    from.email                                      Sender email
+    from.address                                    Sender mail address
     from.name                                       Sender name
-    from.organization                               Sender organization
     
-    to.email                                        Email address of the receiver
+    to.address                                      Mail address of the receiver
     to.name                                         Name of the receiver
     
     created_at                                      ISO 8601 date when the message was created
