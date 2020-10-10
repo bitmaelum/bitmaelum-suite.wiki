@@ -15,3 +15,6 @@ The nmemonic seed is generated through BIP39, which uses english words to genera
 These words are easily written onto a piece of paper and stored offline.
 
 In case the account is lost, all we need is to regenerate the account keys by typing the mnemonic words. This will result in the generation of the SAME keypair.
+
+
+We use this system to generate accounts, mail server routing id's, and organisations. The system is only capable to generate ed25519 (and most likely ecdsa) keys, but not RSA keys. Even though RSA can be generated deterministicly, the current implementation of RSA key generation in go, does not allow deterministic key generation. Therefore this system cannot be used for generating RSA keys.
