@@ -1,4 +1,4 @@
-The store is a encrypted data store where we can store JSON data.
+The store is an encrypted data store where we can store JSON data.
 
 We can store application-specific settings (for instance, for local clients).
 
