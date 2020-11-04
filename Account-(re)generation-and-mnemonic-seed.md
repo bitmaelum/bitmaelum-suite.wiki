@@ -2,19 +2,25 @@ Each account is accompanied by a private key and public key pair. The public par
 
 Since losing the private key means the account cannot be used anymore, and no recovery is possible, we like to change the way the accounts are generated.
 
-* We generate a 192bit random number (e)
-* From this number (e), we generate a mnemonic seed that is easily readable and writable.
+* We generate a 192bit random number (`e`)
+* Then we add a 16bit number to `e` to specify the key type generated. This is concatenated on each new key generation so we can regenerate all old keys (TODO)
+* Use PBKDF2 from the account address and extract a key and IV to encrypt `e` (TODO)
+* From this number (`e`), we generate a mnemonic seed that is easily readable and writable.
+
+In order to (re)generate the keys, we do the following
+* We get the first 192 bit from `e`
 * This number is stretched from 192 to 256 bit through a key derivation function (hkdf).
+* We iterate over the next bytes of `e` to generate each key type (TODO)
 * The number is used as the seed to generate an ED25519 key pair.
 * This keypair is the account key pair.
 
-The mnemonic seed is generated through BIP39, which uses English words to generate a random number. Such a mnemonic could be:
+The mnemonic seed is ~~generated through BIP39~~ (we need to reimplement this, since `e` will grow overtime and BIP39 won't allow that), which uses English words to generate a random number. Such a mnemonic could be:
 
     spy thank opera firm damp whale hybrid grow brand steak holiday cable
 
 These words are easily written onto a piece of paper and stored offline.
 
-In case the account is lost, all we need is to regenerate the account keys by typing the mnemonic words. This will result in the generation of the SAME keypair.
+In case the account is lost, all we need is the mnemonic and the account address to regenerate all the keys. This will result in the generation of the SAME keypairs.
 
 
 We use this system to generate accounts, mail server routing id's, and organizations. The system is only capable to generate RSA and ed25519 (but not ecdsa) keys. Even though RSA and ecdsa can be generated deterministically, the current implementation of key generation in Go does not allow deterministic key generation. Therefore this system cannot be used for generating RSA keys and we rely on a custom implementation (from cloudflare).
