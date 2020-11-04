@@ -3,7 +3,7 @@ Each account is accompanied by a private key and public key pair. The public par
 Since losing the private key means the account cannot be used anymore, and no recovery is possible, we like to change the way the accounts are generated.
 
 * We generate a 192bit random number (`e`)
-* Then we add a 16bit number to `e` to specify the key type generated. This is concatenated on each new key generation so we can regenerate all old keys (TODO)
+* Then we add a 8bit number to `e` to specify the key type generated. This number will provide 127 different key types. We'll keep the last bit as an extension bit in case we need to add more key types in the future. This number is concatenated on each new key generation so we can regenerate all old keys (TODO)
 * Use PBKDF2 from the account address and extract a key and IV to encrypt `e` (TODO)
 * From this number (`e`), we generate a mnemonic seed that is easily readable and writable.
 
