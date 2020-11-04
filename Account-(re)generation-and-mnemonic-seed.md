@@ -24,3 +24,64 @@ In case the account is lost, all we need is the mnemonic and the account address
 
 
 We use this system to generate accounts, mail server routing id's, and organizations. The system is only capable to generate RSA and ed25519 (but not ecdsa) keys. Even though RSA and ecdsa can be generated deterministically, the current implementation of key generation in Go does not allow deterministic key generation. Therefore this system cannot be used for generating RSA keys and we rely on a custom implementation (from cloudflare).
+
+
+<hr>
+
+* convert mnemonic phrase to the aes encrypted bitstring `(AEB)`
+* use a PBKDF function with bitmaelum address as password to generate aes bitstring `(AB)`, use hash of the address as salt. Generate 1024 iterations
+  - use first 32byte of `(AB)` for AES key
+  - use next 32 bytes of `(AB)` for AES iv  
+* Decrypt the AEB with the given AES key and iv into a seed bitstring `(SB)`
+* process the seed bitstring `(SB)`
+  - use the first 192 bits as entropy / seed for generating keys `(ENT)`
+  - for each next 4 bits: 
+     - use 4 bits as key type (MSB is always 0, possible expansion possible if MSB is 1)
+     - use `(ENT)` as random seed
+     - get `N` random numbers, where N is the key index (starting with index 0)
+     - use this random number as the seed for the given key
+
+
+
+```
+	+--------------------------------+
+	|       mnemonic pass phrase     |
+	+--------------------------------+
+	      |
+		  | convert via BIP32
+		  v
+	+-----------------------------------------------------+
+	|       AES encrypted bitstring (AEB)                 |
+	+-----------------------------------------------------+
+	
+
+     +-------------------+       +----------------------------+
+     | bitmaelum address |       | sha256(bitmaelum address)  |
+     +-------------------+       +----------------------------+
+         |                          |
+         | password                 | salt
+         |                          |
+         |    +---------------------+
+	     v    v
+	 +-------------+      
+	/ PBKDF(1024) /
+	+------------+
+	      |
+	      | bitstring
+	      v
+	   +---------------------+----------------------+
+	   |   AES key (32byte)  |   AES iv (32byte)    |
+	   +---------------------+----------------------+
+	              |                      |
+	              |                      |
+	              |                      |
+	              +----------+-----------+
+	                         |
+	                         | decrypt AES
+	                         |
+	                         v
+	+---------------------------------------+----------+----------+     +----------+
+	| Entropy (192bits)                     | Keytype1 | KeyType2 | ... | KeyTypeN |
+	+---------------------------------------+----------+----------+     +----------+
+```                   
+	     
