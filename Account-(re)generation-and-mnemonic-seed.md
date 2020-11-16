@@ -14,7 +14,7 @@ In order to (re)generate the keys, we do the following
 * The number is used as the seed to generate an ED25519 key pair.
 * This keypair is the account key pair.
 
-The mnemonic seed is ~~generated through BIP39~~ (we need to reimplement this, since `e` will grow overtime and BIP39 won't allow that), which uses English words to generate a random number. Such a mnemonic could be:
+The mnemonic seed is ~~generated through BIP39~~ (we need to reimplement this, since `e` will grow overtime and BIP39 won't allow that. It can only do 128 to 256 bits), which uses English words to generate a random number. Such a mnemonic could be:
 
     spy thank opera firm damp whale hybrid grow brand steak holiday cable
 
@@ -26,7 +26,10 @@ In case the account is lost, all we need is the mnemonic and the account address
 We use this system to generate accounts, mail server routing id's, and organizations. The system is only capable to generate RSA and ed25519 (but not ecdsa) keys. Even though RSA and ecdsa can be generated deterministically, the current implementation of key generation in Go does not allow deterministic key generation. Therefore this system cannot be used for generating RSA keys and we rely on a custom implementation (from cloudflare).
 
 
-<hr>
+# Multi key accounts
+
+The current implementation relies on the fact that there is only a single key. This is not the case, there can be multiple keys available. For instance, when sunsetting an old key and getting a (stronger) key as the primary key. However, the old key should be available since messages are encrypted with this key. We can have multi-key system, where we add the needed key types to the seed phrase. There are many ways to do this, but it will result in a larger number of bits (and thus words) of the phrase. The current version is very simplistic, but we can update the version to create different setups.
+
 
 * convert mnemonic phrase to the aes encrypted bitstring `(AEB)`
 * use a PBKDF function with bitmaelum address as password to generate aes bitstring `(AB)`, use hash of the address as salt. Generate 1024 iterations
@@ -34,18 +37,11 @@ We use this system to generate accounts, mail server routing id's, and organizat
   - use next 32 bytes of `(AB)` for AES iv  
 * Decrypt the AEB with the given AES key and iv into a seed bitstring `(SB)`
 * process the seed bitstring `(SB)`
-  - use the first 192 bits as entropy / seed for generating keys `(ENT)`
-  - for each next 4 bits: 
-     - use 4 bits as key type (MSB is always 0, possible expansion possible if MSB is 1)
-     - use `(ENT)` as random seed
-     - get `N` random numbers, where N is the key index (starting with index 0)
-     - use this random number as the seed for the given key
-
-
+  - first 4 bits is the version (0-15). There can be multiple versions in a future release
 
 ```
 	+--------------------------------+
-	|       mnemonic pass phrase     |
+	|       mnemonic passphrase      |
 	+--------------------------------+
 	      |
 		  | convert via BIP32
@@ -62,7 +58,7 @@ We use this system to generate accounts, mail server routing id's, and organizat
          | password                 | salt
          |                          |
          |    +---------------------+
-	     v    v
+	 v    v
 	 +-------------+      
 	/ PBKDF(1024) /
 	+------------+
@@ -77,11 +73,34 @@ We use this system to generate accounts, mail server routing id's, and organizat
 	              |                      |
 	              +----------+-----------+
 	                         |
-	                         | decrypt AES
+	                         | decrypt AEB stream
 	                         |
 	                         v
-	+---------------------------------------+----------+----------+     +----------+
-	| Entropy (192bits)                     | Keytype1 | KeyType2 | ... | KeyTypeN |
-	+---------------------------------------+----------+----------+     +----------+
+	+-------------+---------------------------------------+
+	| ver (4bits) | bitstream                             |
+	+-------------+---------------------------------------+
 ```                   
-	     
+
+
+Based on the version, do the following:
+
+### Version 1 (0000)
+
+```
+	+-------------+---------------------------------------+----------+----------+     +----------+
+	| ver (4bits) | Entropy (192bits)                     | Keytype1 | KeyType2 | ... | KeyTypeN |
+	+-------------+---------------------------------------+----------+----------+     +----------+
+```
+  - use the first 192 bits (after the version) as entropy / seed for generating keys `(ENT)`
+  - for each next 4 bits: 
+     - get the key 
+       - use `(ENT)` as random seed
+       - get `N` random numbers, where N is the key index (starting with index 0)
+       - use this random number as the seed for the given key
+
+
+Future releases can have higher version numbers. Decoding depends on the version number itself. When we reached version 8, the number of version bits will double to 8
+
+    +---+--------------+--------------+
+    | 1 | ver (3 bits) | ver (4 bits) |
+    +---+--------------+--------------+
