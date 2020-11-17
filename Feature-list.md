@@ -1,7 +1,7 @@
 ### Main features:
 - fully e2e encrypted mail system
 
- All emails and meta-data are encrypted on the sending client, and can only be decrypted at the recipient's client. This means that nobody, not even the mail service you use, can read any of your emails or meta-data. The only exposed data is the sender and recipient HASH (not even their actual addresses).
+  All emails and meta-data are encrypted on the sending client, and can only be decrypted at the recipient's client. This means that nobody, not even the mail service you use, can read any of your emails or meta-data. The only exposed data is the sender and recipient HASH (not even their actual addresses).
 
 - ownership of your address
 
