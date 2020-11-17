@@ -7,15 +7,15 @@
 
   Regular addresses are yours and yours alone. Even though technically we can still remove addresses, our aim is to have a self-controlled system that does not rely on a single central point. Legally however, it might be possible that others can claim your address (for instance, when registering a famous brand for instance). However, it will NEVER be possible for new owners to read old emails.
 
-- organisational addresses
+- organizational addresses
 
-  If you are an organisation or company, you can setup an organisational account. This allows users to sign up with your organisational address. Unlike regular addresses, organisational addresses are owned by the organisation, although it's never possible to read any mail from the addresses itself.
+  If you are an organization or company, you can setup an organizational account. This allows users to sign up with your organizational address. Unlike regular addresses, organizational addresses are owned by the organization, although it's never possible to read any mail from the addresses itself.
 
 - send to multiple recipients
  
   Just like regular email, you can send mail to one or more recipients.
 
-- send mail in multiple formats (mobile, html, text etc)
+- send mail in multiple formats (mobile, HTML, text etc)
 
   BitMaelum allows you to send mails in different formats, dedicated to specific targets like mobile phones, tables, desktops or even simple text readers. BitMaelum only needs to download the correct formats from the mail-server.
 
