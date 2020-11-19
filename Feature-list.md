@@ -35,5 +35,8 @@
 
   * Calendars
 
-    Send special message blocks that define calendar events.
+    Send special message blocks that define calendar events. These can be automatically added to a calendar system.
 
+  * One-Time-Password
+
+    Create one-time-passwords based on your address. Each one-time-password is valid for a specific site and for a specific amount of time. This way, you can easily log into a site without registering, while still proving that you are you.
