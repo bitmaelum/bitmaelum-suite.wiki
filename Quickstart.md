@@ -11,7 +11,7 @@
 
 2. Obtain a server certificate and key for your given hostname by either generating self-signed or valid certificates through Let's Encrypt:
   
-   2A You can generate your own self-signed certificates by using:
+   2A) You can generate your own self-signed certificates by using:
 
         ./bm-config generate-cert --domain <bitmaelum.example.org>
 
@@ -19,11 +19,11 @@
    (@TODO: certificates should be stored on the configured paths if they don't exist yet)
 
 
-   2B You can generate letsencrypt certificates by using:
+   2B) You can generate letsencrypt certificates by using:
 
       ./bm-config letsencrypt 
 
-   Note that for LetsEncrypt you need to have an open port 80 to the outside world. This most likely means you need root permission as well. It's possible to setup a proxy to a non-privileged port and use the `-p` option.
+   Note that for LetsEncrypt you need to have an open port 80 to the outside world. This most likely means you need root permission as well. It's possible to setup a proxy to a non-privileged port and use the `-p` option, but from the outside world, port 80 MUST be used.
 
 3. Run the mail server:
   
