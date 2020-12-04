@@ -6,8 +6,9 @@ We already have something like this in place with the on-behalf keys.
 
 * A mail cannot be delivered, or something happened that we must send a message back to the sender.
 * The mail server creates a message:
-   from: <server routing id hash>
+
+   ```from: <server routing id hash>
    to: <recipient hash>
    type: "server-message"
-   client_signature: "server priv key signed"
+   client_signature: "server priv key signed"```
   
