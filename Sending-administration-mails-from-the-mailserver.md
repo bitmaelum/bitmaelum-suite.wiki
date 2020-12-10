@@ -17,7 +17,7 @@ On the client side, we could simply check if it's a regular message, a on-behalf
 
 
 Proposal:
-  - add a "origin" to the header.From so we can better differentiate between the different origin types: "account", "onbehalf", "server".
+  - ~~add a "origin" to the header.From so we can better differentiate between the different origin types: "account", "onbehalf", "server".~~ There is already a header.From.SignedBy header
   - rename header.signature.clientSignature to header.signature.senderSignature, since client is ambiguous
   - ~~rename header.signature.ServerSignature to something else (TODO: not sure what yet: originSignature or something)~~
 
@@ -28,11 +28,13 @@ Proposal:
 
 When origin == "account",
   - header.from.addr is the sending account
+  - header.from.signedBy is SignedByTypeOrigin
   - header.signatures.sender is the actual signature created by the sending account
   - header.signatures.server is the signature created by the sending server
 
 When origin == "onbehalf",
   - header.from.addr is the account we are sending onbehalf of
+  - header.from.signedBy is SignedByTypeAuthorized
   - header.authorizedBy.Signature is the signature of the authorizedBy PublicKey signed by the account holder
   - header.authorizedBy.PublicKey is the public key of the authorized to send mails
   - header.signatures.sender is the actual signature created by the authorizedBy key
@@ -40,6 +42,7 @@ When origin == "onbehalf",
 
 When origin == "server",
   - header.from.addr is the routing ID of the server we are sending from
+  - header.from.signedBy is SignedByTypeServer
   - ~~header.signatures.sender is the signature created by the sending server~~
   - header.signatures.server is the signature created by the sending server
   - (in case of server origin, both the sender and server signatures are the same, so we will only use the server one)
