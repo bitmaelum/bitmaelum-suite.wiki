@@ -19,11 +19,11 @@ On the client side, we could simply check if it's a regular message, a on-behalf
 Proposal:
   - add a "origin" to the header.From so we can better differentiate between the different origin types: "account", "onbehalf", "server".
   - rename header.signature.clientSignature to header.signature.senderSignature, since client is ambiguous
-  - rename header.signature.ServerSignature to something else (TODO: not sure what yet: originSignature or something)
+  - ~~rename header.signature.ServerSignature to something else (TODO: not sure what yet: originSignature or something)~~
 
-  - move header.authorizedBy.Signature to header.signature.senderSignature
-  - remove header.authorizedBy.PublicKey, as this data should be received out-of-band
-  - remove header.authorizedBy section from the header.
+  - ~~move header.authorizedBy.Signature to header.signature.senderSignature~~
+  - ~~remove header.authorizedBy.PublicKey, as this data should be received out-of-band~~
+  - ~~remove header.authorizedBy section from the header.~~
 
 
 When origin == "account",
@@ -33,11 +33,13 @@ When origin == "account",
 
 When origin == "onbehalf",
   - header.from.addr is the account we are sending onbehalf of
-  - header.signatures.sender is the actual signature created by the onbehalf key (we need to figure this one out, it doesn't work yet)
+  - header.authorizedBy.Signature is the signature of the authorizedBy PublicKey signed by the account holder
+  - header.authorizedBy.PublicKey is the public key of the authorized to send mails
+  - header.signatures.sender is the actual signature created by the authorizedBy key
   - header.signatures.server is the signature created by the sending server
 
 When origin == "server",
   - header.from.addr is the routing ID of the server we are sending from
-  - header.signatures.sender is the signature created by the sending server
+  - ~~header.signatures.sender is the signature created by the sending server~~
   - header.signatures.server is the signature created by the sending server
-  - (in case of server origin, both the sender and server signatures are the same)
+  - (in case of server origin, both the sender and server signatures are the same, so we will only use the server one)
