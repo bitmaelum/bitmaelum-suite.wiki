@@ -1,5 +1,5 @@
 # Tutorial on how to set up your BitMealum server and client.
-<small>(still much in progress, so not everything works already)</small>
+<small>(still much in progress, so not everything might work)</small>
 
 ## On a server with a public IP
 
@@ -59,13 +59,12 @@ Set up your email account and register it to your mail server:
 
 3. Send out a test email to the global bouncer to see if things work:
 
-        ./bm-client send --from "<address\!>" --to "hello@bitmaelum\!" \
-          --subject "New account created"
+        ./bm-client send --from "<address\!>" --to "hello\!" --subject "New account created"
 
-   This will return a lovely message back to your address.
+   This will return a response message back to your address.
 
 4. Read your email:
 
-        ./bm-client read <address\!>
+        ./bm-client read -a <address\!>
 
 5. All done. You've just sent and received your first BitMaelum message!
