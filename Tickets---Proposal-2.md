@@ -102,6 +102,7 @@ Client -> server:
     }
 
 Server -> client: 
+
     { 
         ticket_id
         valid: false
@@ -113,6 +114,7 @@ Server -> client:
     }
 
 Client -> server:	
+
     {
         math: {
             result: 22
@@ -120,6 +122,7 @@ Client -> server:
     }
     
 Server -> client:
+
     { 
         ticket_id
         valid: true
