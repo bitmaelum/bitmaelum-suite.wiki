@@ -1,9 +1,8 @@
-BitMaelum should be easy to use for tooling. This means we can use bitmaelum for things like quickly sending messages etc.
+BitMaelum can be used for automation.
 
-For this we need a simple `bm-tool` which is a stripped down version of `bm-client`. It consists of a simple private key, from address and that should be it.
+For this we have 2 tools: `bm-json` and `bm-send`. THe first one allows you to read mail and account info into a JSON format.
 
-Private key could be stored as env setting:
+The second tool allows you to easily send email without a private key present. It will use the onbehalf/authorized_by system where
+a second private key can be used for sending mail.
 
-    ./bm-tool --privkey <key> --from <addr> --to <...> --block <block> --attachment <...>
-
-maybe we can even do things like templating?
+This system is currently used in the `hello!` autoresponder system.

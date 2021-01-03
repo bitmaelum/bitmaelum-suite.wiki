@@ -59,12 +59,12 @@ Set up your email account and register it to your mail server:
 
 3. Send out a test email to the global bouncer to see if things work:
 
-        ./bm-client send --from "<address\!>" --to "hello\!" --subject "New account created"
+        ./bm-client message send --from "<address\!>" --to "hello\!" --subject "New account created"
 
    This will return a response message back to your address.
 
 4. Read your email:
 
-        ./bm-client read -a <address\!>
+        ./bm-client message read -a <address\!>
 
 5. All done. You've just sent and received your first BitMaelum message!

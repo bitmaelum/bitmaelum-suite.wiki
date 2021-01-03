@@ -27,7 +27,7 @@ The subscription works as follows:
 
 Through bm-client:
 
-     $ ./bm-client subscribe --address 'john!' --mailing 697592e4c24a313ed2a5794856d776784378642c1464411f9f6d7fce7f6df1ba  --until 30 days
+     $ ./bm-client mailing subscribe --address 'john!' --mailing 697592e4c24a313ed2a5794856d776784378642c1464411f9f6d7fce7f6df1ba  --until 30 days
 
 This will subscribe the account `john!` to the given mailing (hash), for a period of 30 days. After this period, the subscription becomes invalid.
 

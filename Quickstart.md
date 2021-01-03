@@ -29,7 +29,7 @@ This will generate a `client-config.yml` file. You can manually edit this file b
 ### Create your account
 Next, you will need to create your account. For this, we need the invitation token.
 
-       bm-client create-account \
+       bm-client account create \
                  --name "Your name" \
                  --address '<your bitmaelum address!' \
                  --token <your token>
@@ -39,9 +39,9 @@ Make sure you use the correct information. The address MUST be the same as the a
 ### Send and receive your first email
 In order to check if everything is ok, you can send an email to `hello!`. This is an automated system that will send back an automated message.
 
-      bm-client send --from 'yourname!' --to 'hello!' --subject "My first bitmaelum mail"
+      bm-client message compose --from 'yourname!' --to 'hello!' --subject "My first bitmaelum mail"
 
 Now you can read back messages:
 
-      bm-client read --account 'yourname!'
+      bm-client message read --account 'yourname!'
 

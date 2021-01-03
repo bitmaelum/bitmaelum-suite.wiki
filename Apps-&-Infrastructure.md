@@ -21,3 +21,6 @@ Finding the client configuration:
      bm-server    ; server
      bm-client    ; mail client to send and receive mails
      bm-config    ; configure your server (and client if needed)
+     bm-json      ; read-only information in JSON format for messages and account info
+     bm-send      ; send email on behalf of an account. Does not need the account's private key
+     bm-mail      ; ncurses mail client (in progres)

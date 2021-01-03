@@ -19,20 +19,15 @@ APIs, client connectivity etc. This is all still very much work in progress.
  - [X] Setting status flags on the mail-server (@todo: do we want this on the server, and if so, unencrypted?)
  - [X] Send email that is uploaded to the mail-server to an actual destination mail-server (or itself)
  - [X] Read messages in your mailboxes from bm-client
- 
+ - [X] Deal with organizations
+ - [X] Sending mail onbehalf of another user
+
 ## Next up in our todo
 
- - [X] Deal with organizations
- - [ ] Sending mail onbehalf of another user
- 
+- [ ] Deal with multiple recipients (multi-header uploads)
+- [ ] Mailing lists
+- [ ] Create a simple mail client UI (electronjs and ncurses most likely)
 
 ## Later
-
- - [ ] Deal with multiple recipients (multi-header uploads)
- - [ ] Mailing lists
- - [ ] Create a simple mail client UI (electronjs most likely)
-
-
-## Much later
 
  - Just about everything else...
