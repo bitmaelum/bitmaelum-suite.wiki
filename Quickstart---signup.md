@@ -13,6 +13,9 @@ You can also download directly with either `homebrew` (mac, linux) or `scoop` (w
     $ scoop bucket add bitmaelum https://github.com/bitmaelum/scoop
     $ scoop install bitmaelum-suite
 
+
+<hr>
+
 ### Get an invitation
 You need to ask a bitmaelum server for an invitation to register an account. If you use your own mail-server, or know somebody with a mail-server,
 you can ask an invitation from them. Fortunately, there are free mail servers where you can register:
@@ -20,6 +23,9 @@ you can ask an invitation from them. Fortunately, there are free mail servers wh
    - https://signup.bitmaelum.org
 
 On most of these servers, you need to enter your wanted bitmaelum address, and you will receive a (long) invitation token. 
+
+
+<hr>
 
 ### Setup your system
 You need to set up your system. This is basically generating a configuration file and a vault.
@@ -34,6 +40,9 @@ This will generate a new vault which hosts all your (future) accounts. It is an 
 
 > Note: without the password, you cannot enter your vault and your accounts are lost.
 
+
+<hr>
+
 ### Create your account
 Next, we can create your account. For this you will need the invitation token and your BitMaelum address.
 
@@ -43,6 +52,9 @@ Next, we can create your account. For this you will need the invitation token an
                  --token <your token>
 
 Make sure you use the correct information. The address MUST be the same as the address you used for getting the invitation token. BitMaelum will now generate your account locally, create the account on the BitMaelum server, and announce your mail address to the world. From this point on, you can send and receive mail on your new account.
+
+
+<hr>
 
 ### Send and receive your first email
 In order to check if everything is ok, you can send an email to our automated `hello!` responder. This system will send back an automated message to the sender and can be used to quickly check if things work as intended.
