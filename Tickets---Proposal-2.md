@@ -1,3 +1,5 @@
+> This proposal has been implemented
+
 Fetching a ticket to upload a message for sending (client->server communication):
 
     POST /address/<hash>/ticket
