@@ -5,7 +5,7 @@ You need to download the bitmaelum-suite packages, which should contain at least
 
 You can download the software through GitHub at our [release page](https://github.com/bitmaelum/bitmaelum-suite/releases).
 
-You can also download directly with either `homebrew` (mac, linux) or `scoop` (windows): 
+You can also install it directly with either `homebrew` (mac, linux) or `scoop` (windows): 
 
     $ brew tap bitmaelum/tap
     $ brew install bitmaelum-suite
