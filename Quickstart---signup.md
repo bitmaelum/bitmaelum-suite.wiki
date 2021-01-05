@@ -30,9 +30,9 @@ On most of these servers, you need to enter your wanted bitmaelum address, and y
 ### Setup your system
 You need to set up your system. This is basically generating a configuration file and a vault.
 
-     bm-config init-config --client
+     bm-client config init
 
-This will generate a `client-config.yml` file. You can manually edit this file but often it's not needed.
+This will generate a `bitmealum-client-config.yml` file. You can manually edit this file but often it's not needed. Next, we initialize the vault:
 
      bm-client vault init
 
