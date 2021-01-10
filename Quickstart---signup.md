@@ -48,7 +48,7 @@ Next, we can create your account. For this you will need the invitation token an
 
        bm-client account create \
                  --name "Your name" \
-                 --address '<your bitmaelum address!' \
+                 --account '<your bitmaelum address!' \
                  --token <your token>
 
 Make sure you use the correct information. The address MUST be the same as the address you used for getting the invitation token. BitMaelum will now generate your account locally, create the account on the BitMaelum server, and announce your mail address to the world. From this point on, you can send and receive mail on your new account.
