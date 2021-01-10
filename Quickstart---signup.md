@@ -20,7 +20,7 @@ You can also install it directly with either `homebrew` (mac, linux) or `scoop` 
 You need to ask a bitmaelum server for an invitation to register an account. If you use your own mail-server, or know somebody with a mail-server,
 you can ask an invitation from them. Fortunately, there are free mail servers where you can register:
 
-   - https://signup.bitmaelum.org
+   - https://signup.bitmaelum.com
 
 On most of these servers, you need to enter your wanted bitmaelum address, and you will receive a (long) invitation token. 
 
