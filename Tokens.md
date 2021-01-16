@@ -35,6 +35,10 @@ if everything is ok, then this token is proof that user X may register the addre
 
 
 ## Organisational tokens
+
+An organisation token has the same format as a regular invitation token, except it is signed by the organisation's private key instead of the mailserver private key.
+
+
 Organisational tokens are used in three ways:
 
   - for registration of an account on a mailserver (much like an invitation token)
