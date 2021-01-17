@@ -40,7 +40,7 @@ This will create a token for the user to create an account on the specific serve
 ### Step 4: Create your account
 A user will receive the organization token, and can exchange this into an account in pretty much the same way as a regular account:
 
-   bm-client account create --account john@example! --name "john @ example" --token YjhlN2JiMzQ2ZWIxNjEx.....  
+     bm-client account create --account john@example! --name "john @ example" --token YjhlN2JiMzQ2ZWIxNjEx.....  
 
 
 
