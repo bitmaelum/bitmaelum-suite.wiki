@@ -9,32 +9,32 @@ A collection has a "calculated" (but maybe cached) timestamp of the latest times
 
 Store itself is a collection of ALL items
 
-	/store
-	/store/contacts
-	/store/contacts/group1 => [{uuid}, {uuid}, {uuid}, {uuid}, {uuid} ]
-	/store/contacts/group2 => [{uuid}, {uuid} ]
-	/store/contacts/group3 => [{uuid}, {uuid}, {uuid} ]
-	/store/contacts/entries
-	/store/contacts/entries/{uuid}	=> { address: jaytaph!   name: joshua Thijssen    otherstuff: .... }
-	/store/contacts/entries/{uuid} => ...
-	/store/contacts/entries/{uuid} => ...
-	/store/contacts/entries/{uuid} => ...
-	/store/contacts/entries/{uuid} => ...
+	/
+	/contacts
+	/contacts/group1 => [{uuid}, {uuid}, {uuid}, {uuid}, {uuid} ]
+	/contacts/group2 => [{uuid}, {uuid} ]
+	/contacts/group3 => [{uuid}, {uuid}, {uuid} ]
+	/contacts/entries
+	/contacts/entries/{uuid}	=> { address: jaytaph!   name: joshua Thijssen    otherstuff: .... }
+	/contacts/entries/{uuid} => ...
+	/contacts/entries/{uuid} => ...
+	/contacts/entries/{uuid} => ...
+	/contacts/entries/{uuid} => ...
 	
-	/store/bm-client-gui
-	/store/bm-client-gui/config => json-blob
-	/store/bm-client-gui/theme => json-blob
-	/store/bm-client-gui/other-stuff => json-blob
+	/bm-client-gui
+	/bm-client-gui/config => json-blob
+	/bm-client-gui/theme => json-blob
+	/bm-client-gui/other-stuff => json-blob
 	
-	/store/mobile-client
-	/store/mobile-client/config => json-blob
+	/mobile-client
+	/mobile-client/config => json-blob
 		
-	/store/boxes => [
-	/store/boxes/"box-1" => { name: "Inbox", parent: 0 }
-	/store/boxes/"box-2" => { name: "Sent mail", parent: 0 }
-	/store/boxes/"box-3" => { name: "Recylcing", parent: 0 }
-	/store/boxes/"box-100" => { name: "important", parent: "box-1" }
-	/store/boxes/"box-101" => { name: "work-stuff", parent: "box-100" }
+	/boxes => [
+	/boxes/"box-1" => { name: "Inbox", parent: 0 }
+	/boxes/"box-2" => { name: "Sent mail", parent: 0 }
+	/boxes/"box-3" => { name: "Recylcing", parent: 0 }
+	/boxes/"box-100" => { name: "important", parent: "box-1" }
+	/boxes/"box-101" => { name: "work-stuff", parent: "box-100" }
 
 --------------------------------------------------------------------------------------
 
