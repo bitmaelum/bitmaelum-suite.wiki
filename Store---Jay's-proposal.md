@@ -77,16 +77,16 @@ Storage on disk:
 
 --------------------------------------------------------------------------------------	
 
-GET /store ?since=<ts>&offset=0&limit=100
+     GET /store ?since=<ts>&offset=0&limit=100
 	Fetches whole store
 
-POST /store/<hash(/store/contacts/entries/{uuid})>
+     POST /store/<hash(/store/contacts/entries/{uuid})>
 	stores an item at the given entry
 
-GET /store/<hash>
+     GET /store/<hash>
 	Get single entry
 
-DELETE /store/<hash>
+    DELETE /store/<hash>
 	Remove single entry
 	Question:
 		How do we sync "removed" items (update timestamp of collection, but how does the client "sync" removed items?  Return nil on the item?
