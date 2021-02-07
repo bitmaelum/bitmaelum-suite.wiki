@@ -1,0 +1,1 @@
+Here be the overall architecture of the BitMaelum network and applications
