@@ -2,11 +2,13 @@ Since the catalog, blocks and attachments are symmetrically encrypted an encrypt
 
 Proposal:
 
- - Each recipient gets their own header file, with the SAME symmetric key encrypted with the recipients public key. A client can send multiple headers to a mailserver, but each mail server will only send one single header to the destination mailserver EXCEPT when there are multiple recipients on that server present.
+ - Each recipient gets their own header file, with the SAME symmetric key encrypted with the recipients public key. A client can send multiple headers to a mailserver, but each mail server will only send one single header to the destination mailserver.
 
-   So when we have 4 recipients (A, B, C and D), and A, C, D are both located on the same server, the sending mailserver will send header A, C, D to the destination mailserver, together with the catalog and blocks. The destination mailserver for B will receive the single B header, and the catalog and blocks.
+ - When sending multiple headers, the consecutive headers are marked with header-001, header-002. We probably want to limit the number of headers to send to a specific number. (Sending large mailinglists would mean multiple uploads?)
+
+ - sending mailservers will receive catalogs, blocks, attachments and headers in random order. It might be possible that we send a few headers first, then the catalog, some blocks, a few headers again, and finally an attachment. The sending server must deal with this but ALSO be able to start sending things when all info is present (when we have all the blocks, attachments and the catalog). This is done by sending the meta-information on what we are going to upload with a ticket.
+So if there are X blocks, there will be a definition of X blocks (their UUIDs) in the ticket. This will let the server know when all the blocks (+ catalog) are uploaded. At that point, whenever there are header files, it can start delivering complete messages. 
+
+ - There is currently no provisioning to deliver multiple headers to a mailserver. However, we can implement this in a later version. This would mean changes in the delivery but also in the sending. This is also a problem, because we can send multiple messages with only a single-proof-of-work.
 
 
- - sending mailservers will receive catalogs, blocks, attachments and headers in random order. It might be possible that we send a few headers first, then the catalog, some blocks, a few headers again, and finally an attachment. The sending server must deal with this but ALSO be able to start sending things when all info is present (when we have all the blocks, attachments and the catalog).
-
-  This would mean we need to move some of the information to the header (namely, what kind of blocks and attachments are present). This is a design issue: do we want the header to be able to know this information? If this is present, then a mailserver knows it has all the info present and can start sending.
