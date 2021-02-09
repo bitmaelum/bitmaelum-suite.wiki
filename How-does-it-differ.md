@@ -18,7 +18,7 @@ This chapter needs to be filled in
 
 ## How does it differ from hey.com
 
-hey.com allows you to easily manage and filter messages on your hey.com address. It still uses the same underlying email infrastructure since it is just that. (Emails are not sent or stored with e2e encryption)[https://hey.com/faqs/#how-s-hey-s-security]. Hey.com owns your email address, and owns the private keys that are used to encrypt the mail on their servers.
+[hey.com](hey.com) allows you to easily manage and filter messages on your hey.com address. It still uses the same underlying email infrastructure since it is just that. Emails are not [sent or stored with e2e encryption](https://hey.com/faqs/#how-s-hey-s-security). Hey.com owns your email address, and owns the private keys that are used to encrypt the mail on their servers.
 
 ## How does it differ from signal 
 
