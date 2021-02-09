@@ -4,9 +4,9 @@ BitMaelum tends to fix a few problems with current email systems. Many of the pr
 
 - All mail is transported encrypted and stored encrypted at rest on each mail server (or proxy) it passes through. Only the recipient can decrypt the message.
 - BitMaelum messages cannot be spoofed or tampered with.
-- BitMaelum cannot be used to send spam to large number of addresses, yet it's possible to setup large mailinglists.
-- Users are in control of their own bitmaelum address. It cannot be taken away by others (unlike regular email address like gmail or hotmail). BitMaelum's organisational addresses do have more restrictions.
-- You can move to another mail server without loosing your address. It will always stay with you, no matter which email server you use.
+- BitMaelum cannot be used to send spam to a large number of addresses, yet it's possible to set up large mailing lists.
+- Users are in control of their own bitmaelum address. It cannot be taken away by others (unlike regular email address like Gmail or Hotmail). BitMaelum's organizational addresses do have more restrictions.
+- You can move to another mail server without losing your address. It will always stay with you, no matter which email server you use.
 
 ## How does it differ from matrix.org
 
@@ -18,7 +18,7 @@ This chapter needs to be filled in
 
 ## How does it differ from hey.com
 
-This chapter needs to be filled in
+hey.com allows you to easily manage and filter messages on your hey.com address. It still uses the same underlying email infrastructure since it is just that. (Emails are not sent or stored with e2e encryption)[https://hey.com/faqs/#how-s-hey-s-security]. Hey.com owns your email address, and owns the private keys that are used to encrypt the mail on their servers.
 
 ## How does it differ from signal 
 
