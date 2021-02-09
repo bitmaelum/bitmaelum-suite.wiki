@@ -14,7 +14,7 @@ This chapter needs to be filled in
 
 ## How does it differ from protonmail
 
-This chapter needs to be filled in
+[Protonmail](https://protonmail.com/) is an end-to-end encrypted mail service like BitMaelum. Mails stored on their servers are not visible for third parties (including protonmail itself). Protonmail uses its own servers to store mail. They are not directly compatible with regular email, but supply a (paid) IMAP/SMTP bridge.
 
 ## How does it differ from hey.com
 
@@ -22,4 +22,4 @@ This chapter needs to be filled in
 
 ## How does it differ from signal 
 
-This chapter needs to be filled in
+Signal is an end-to-end messaging service that allows you to safely communicate with others. It is not compatible with regular email.
