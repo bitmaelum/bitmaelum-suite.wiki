@@ -35,47 +35,56 @@ Since MIME is basically a chain of data we read this chain and convert each part
 ```
               Regular MIME message                                              BitMaelum message (blocks & attachments parts)
 
- +--------------------------------------------------+                        +--------------------------------------------------+
- | Message-ID: <382746194663912@gmail.com>          |                        | BLOCK "default"                                  |
- | Date: Tue, 09 Feb 2021 09:44:23 -0800 (PST)      |                        |                                                  |
- | From: John Doe <john.doe@gmail.com>              |                        | Hey Jane! I just find and I though it's pretty   |
- | Subject: Hello!                                  |                        | cool. BitMaelum <http://bitmaelum.com>           |
- | To: Jane Doe <janedoe@bitmaelum.network>         |                        +--------------------------------------------------+
+ +--------------------------------------------------+             +--------------------------------------------------+
+ | Message-ID: <382746194663912@gmail.com>          |             | BLOCK "default"                                  |
+ | Date: Tue, 09 Feb 2021 09:44:23 -0800 (PST)      |             |                                                  |
+ | From: John Doe <john.doe@gmail.com>              |             | Hey Jane! I just find and I though it's pretty   |
+ | Subject: Hello!                                  |             | cool. BitMaelum <http://bitmaelum.com>           |
+ | To: Jane Doe <janedoe@bitmaelum.network>         |             +--------------------------------------------------+
  | Content-Type: multipart/mixed;                   |
- |         boundary="0000000000003e9f5405baead6bc"; |                        +--------------------------------------------------+
- |                                                  |                        | BLOCK "text/html"                                |
- | --0000000000003e9f5405baead6bc                   |                        |                                                  |
- | Content-Type: multipart/alternative;             |                        | <html>                                           |
- |          boundary="0000000000003e9f8205baead6be" |                        | <body>                                           |
- |                                                  |                        | Hey Jane! I just find and I though it's pretty   |
- | --0000000000003e9f8205baead6be                   |                        | cool. <a href="http://bitmaelum.com">BitMaelum</ |
- | Content-Type: text/plain; charset="UTF-8"        |                        | a>                                               |
- |                                                  |         ====>          +--------------------------------------------------+
+ |         boundary="0000000000003e9f5405baead6bc"; |             +--------------------------------------------------+
+ |                                                  |             | BLOCK "text/html"                                |
+ | --0000000000003e9f5405baead6bc                   |             |                                                  |
+ | Content-Type: multipart/alternative;             |             | <html>                                           |
+ |          boundary="0000000000003e9f8205baead6be" |             | <body>                                           |
+ |                                                  |             | Hey Jane! I just find and I though it's pretty   |
+ | --0000000000003e9f8205baead6be                   |             | cool. <a href="http://bitmaelum.com">BitMaelum</ |
+ | Content-Type: text/plain; charset="UTF-8"        |             | a>                                               |
+ |                                                  |    ====>    +--------------------------------------------------+
  | Hey Jane! I just find and I though it's pretty   |
- | cool. BitMaelum <http://bitmaelum.com>           |                        +--------------------------------------------------+
- |                                                  |                        | ATTACHMENT "icon.png"                            |
- | --0000000000003e9f8205baead6be                   |                        |                                                  |
- | Content-Type: text/html; charset="UTF-8"         |                        | [BINARY DATA]                                    |
- |                                                  |                        +--------------------------------------------------+
+ | cool. BitMaelum <http://bitmaelum.com>           |             +--------------------------------------------------+
+ |                                                  |             | ATTACHMENT "icon.png"                            |
+ | --0000000000003e9f8205baead6be                   |             |                                                  |
+ | Content-Type: text/html; charset="UTF-8"         |             | [BINARY DATA]                                    |
+ |                                                  |             +--------------------------------------------------+
  | <html>                                           |
- | <body>                                           |                        +--------------------------------------------------+
- | Hey Jane! I just find and I though it's pretty   |                        | BLOCK "mimeparts"                                |
- | cool. <a href="http://bitmaelum.com">BitMaelum</ |                        |                                                  |
- | a>                                               |                        | Content-Type: multipart/mixed;                   |
- |                                                  |                        |         boundary="0000000000003e9f5405baead6bc"; |
- | --0000000000003e9f8205baead6be--                 |                        |                                                  |
- | --0000000000003e9f5405baead6bc                   |                        | --0000000000003e9f8205baead6bc                   |      
- | Content-Type: image/png; name="icon.png"         |                        | Content-Type: multipart/alternative;             |
- | Content-Disposition: attachment;                 |                        |          boundary="0000000000003e9f8205baead6be" | 
- |          filename="icon.png"                     |                        |                                                  |
- | Content-Transfer-Encoding: base64                |                        | --0000000000003e9f8205baead6be                   |     
- | Content-ID: <icon.png>                           |                        | Content-Type: text/plain; charset="UTF-8"        |
- |                                                  |                        | X-Bitmaelum-Block: default                       |
- | [BASE64_IMAGE_CHUNK]                             |                        |                                                  |
- | --0000000000003e9f5405baead6bc--                 |                        | --0000000000003e9f8205baead6be                   |    
- +--------------------------------------------------+                        | Content-Type: text/html; charset="UTF-8"         | 
-                                                                             | X-Bitmaelum-Block: 55568242-0440-4ba0-8d80-3eb3f2|
-                                                                             | fd2bac                                           |
-                                                                             |                                                  |
-
+ | <body>                                           |             +--------------------------------------------------+
+ | Hey Jane! I just find and I though it's pretty   |             | BLOCK "mimeparts"                                |
+ | cool. <a href="http://bitmaelum.com">BitMaelum</ |             |                                                  |
+ | a>                                               |             | Content-Type: multipart/mixed;                   |
+ |                                                  |             |         boundary="0000000000003e9f5405baead6bc"; |
+ | --0000000000003e9f8205baead6be--                 |             |                                                  |
+ | --0000000000003e9f5405baead6bc                   |             | --0000000000003e9f8205baead6bc                   |      
+ | Content-Type: image/png; name="icon.png"         |             | Content-Type: multipart/alternative;             |
+ | Content-Disposition: attachment;                 |             |          boundary="0000000000003e9f8205baead6be" | 
+ |          filename="icon.png"                     |             |                                                  |
+ | Content-Transfer-Encoding: base64                |             | --0000000000003e9f8205baead6be                   |     
+ | Content-ID: <icon.png>                           |             | Content-Type: text/plain; charset="UTF-8"        |
+ |                                                  |             | X-Bitmaelum-Block: default                       |
+ | [BASE64_IMAGE_CHUNK]                             |             |                                                  |
+ | --0000000000003e9f5405baead6bc--                 |             | --0000000000003e9f8205baead6be                   |    
+ +--------------------------------------------------+             | Content-Type: text/html; charset="UTF-8"         | 
+                                                                  | X-Bitmaelum-Block: 55568242-0440-4ba0-8d80-3eb3f2|
+                                                                  | fd2bac                                           |
+                                                                  |                                                  |
+                                                                  | --0000000000003e9f8205baead6be--                 |  
+                                                                  | --0000000000003e9f5405baead6bc                   |
+                                                                  | Content-Type: image/png; name="icon.png"         | 
+                                                                  | Content-Disposition: attachment;                 |
+                                                                  |          filename="icon.png"                     |
+                                                                  | Content-Transfer-Encoding: base64                |
+                                                                  | Content-ID: <icon.png>                           |
+                                                                  |                                                  |  
+                                                                  | --0000000000003e9f5405baead6bc--                 |      
+                                                                  +--------------------------------------------------+
 ```
