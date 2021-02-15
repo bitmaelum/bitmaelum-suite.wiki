@@ -1,4 +1,4 @@
-In order to allow a smooth transition to BitMaelum system we've created a bridge service between regular email to/from BitMaelum network. This bridge will run a service on your machine and it will translate BitMaelum messages back and forth regular email so you can use your current email reader while using the BitMaelum network. This way you can send end-to-end encrypted mails to others BitMaelum users and also be able to send and receive messages from/to regular email accounts. Keep in mind that when sending or receiving emails from the "outside world" they won't be e2e encrypted, they will only be encrypted from our SMTP server to your machine and viceversa.
+In order to allow a smooth transition to BitMaelum we've created a bridge service between regular email to/from BitMaelum network. This bridge will run a service on your machine and it will translate BitMaelum messages back and forth regular email so you can use your current email reader while using the BitMaelum network. This way you can send end-to-end encrypted mails to others BitMaelum users and also be able to send and receive messages from/to regular email accounts. Keep in mind that when sending or receiving emails from the "outside world" they won't be e2e encrypted, they will only be encrypted from our SMTP server to your machine and viceversa.
 
 ## How it works?
 You will need to run `bm-bridge` on your machine, where you have your vault, which it will expose both a IMAP and SMTP service so you can setup your local mail client to use this servers.
@@ -33,7 +33,7 @@ Regular email use MIME to send and display regular email. However BitMaelum uses
 Since MIME is basically a chain of data we read this chain and convert each part to either a block or an attachment while keeping the mime structure on a special block so it can be reconstructed back. 
 
 ```
-              Regular MIME message                                              BitMaelum message (blocks & attachments parts)
+              Regular MIME message                             BitMaelum message (only showing blocks & attachments parts)
 
  +--------------------------------------------------+             +--------------------------------------------------+
  | Message-ID: <382746194663912@gmail.com>          |             | BLOCK "default"                                  |
@@ -87,4 +87,40 @@ Since MIME is basically a chain of data we read this chain and convert each part
                                                                   |                                                  |  
                                                                   | --0000000000003e9f5405baead6bc--                 |      
                                                                   +--------------------------------------------------+
+```
+
+In a similar way we can translate BitMaelum messages to MIME format
+
+```
++-----------------------------+            +---------------------------------------------+
+| BLOCK "default"             |            | From: johndoe@bitmaelum.network             |
+|                             |            | To: jane@gmail.com                          |
+| Hey! how are you? Check the |            | Date: Tue, 09 Feb 2021 09:44:23 -0800 (PST) |
+| attachment I just sent you. |            | Subject: Check this                         |
++-----------------------------+            | Content-Type: multipart/mixed;              |
+                                  ====>    |         boundary="dummyBoundary"            |
++-----------------------------+            |                                             |
+| ATTACHMENT "image.jpg"      |            | --dummyBoundary                             |
+|                             |            | Content-Type: text/plain                    |
+| [BINARY DATA]               |            |                                             |
++-----------------------------+            | Hey! how are you? Check the attachment I ju |
+                                           | st sent you.                                |
+                                           |                                             |
+                                           | --dummyBoundary                             |
+                                           | Content-Type: application/octet-stream      |
+                                           | Content-Disposition: attachment;            |
+                                           |         filename="image.jpg"                |
+                                           | Content-Transfer-Encoding: base64           |
+                                           |                                             |
+                                           | [BASE64 CHUNK]                              |
+                                           | --dummyBoundary--                           |
+                                           +---------------------------------------------+
+
+```
+
+As stated earlier, when sending an message to the "outside world"(TM), the bridge will send it to `mailgateway!`. So in order for `mailgateway!` to know where to send the mail to, the `bm-bridge` add a block called "destination" with the email address as a destination.
+
+So if we want to send an email using `bm-client` we should issue this command:
+```
+./bm-client message compose -f johndoe! -t mailgateway! -s "Mail sending test" -b "default,How are you?, I'm testing the mail gateway" -b "destination,janedoe@gmail.com" 
 ```
