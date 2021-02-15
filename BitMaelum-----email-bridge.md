@@ -5,7 +5,7 @@ You will need to run `bm-bridge` on your machine, where you have your vault, whi
 
 Here is an example by running `bm-bridge` with this parameters
 ```
-./bm-bridge --imap-host 127.0.0.1:1143 --smtp-host 127.0.0.1:1025
+./bm-bridge --imaphost 127.0.0.1:1143 --smtphost 127.0.0.1:1025
 ```
 
 Then you will need to setup your mail client like this
@@ -15,8 +15,8 @@ Then you will need to setup your mail client like this
  - IMAP security	none
  - SMTP port 	 	1025
  - SMTP security	none
- - Username		[your vault account without the trailing !]
- - Password 		[any password will work]
+ - Username		[the account you want to use without the trailing !]
+ - Password 		[any password will be accepted]
 ```
 
 ### Account -> email translation
