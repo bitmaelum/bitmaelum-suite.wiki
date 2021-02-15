@@ -27,7 +27,7 @@ When sending an email to a regular email account the `bm-bridge` will actually s
 
 The same will happen when someone sends an email to your "special" email address `johndoe@bitmaelum.network`. The SMTP server will receive this email and the `mailgateway!` account will forward it to you. 
 
-How BitMaelum messages are translated to mail messages (MIME)
+### How BitMaelum messages are translated to mail messages (MIME)
 Regular email use MIME to send and display regular email. However BitMaelum uses a completely different system based on a header, catalog, blocks and attachments so we need to translate mail to BitMaelum.
 
 Since MIME is basically a chain of data we read this chain and convert each part to either a block or an attachment while keeping the mime structure on a special block so it can be reconstructed back. 
