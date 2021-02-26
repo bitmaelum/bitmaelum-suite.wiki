@@ -54,4 +54,4 @@ If `john!` wants to send a message as `john@acme!` then the client needs to set 
 - what about symlink to symlink?
 - what about symlink loop  (a to b to c to a)
 > We should follow redirects up to a maximum of nested redirects (5?) and check if there is a loop
-
+- **what happen when the organisation link the account to other user? old messages sent won't be able to be decrypted by the recipients....**
