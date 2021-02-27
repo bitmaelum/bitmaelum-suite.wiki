@@ -1,9 +1,9 @@
-In order to minimize the friction when creating organization accounts, we can enforce that the organization accounts are actually linked accounts to a personal one. This way it will be easier to set them up and the organization will have the ability to remove the access to it or move it at any time. They also will allow linking personal accounts in case you don't use an old account anymore or because you want to.
+To minimize the friction when creating organization accounts, we can enforce that the organization accounts are actually linked accounts to a personal one. This way, it will be easier to set them up, and the organization will have the ability to remove the access to it or move it at any time. They will also allow linking personal accounts if you don't use an old account anymore or because you want to.
 
 ## What is a linked account?
-A linked account will be basically an account that is associated to another account. When we link `john@acme!` to `john!` all messages sent to `john@acme!` will actually be sent to `john!`. Also `john!` could send messages as if they were coming from `john@acme!`. Basically, a new `redirect` field will be added to the resolver.
+A linked account will be basically an account that is associated with another account. When we link `john@acme!` to `john!` all messages sent to `john@acme!` will actually be sent to `john!`. Also, `john!` could send messages as if they were coming from `john@acme!`. Basically, a new `redirect` field will be added to the resolver.
 
-But not only organizations can link accounts. Also regular users could link their accounts. So if you don't use anymore that fancy `john93747!` because you prefer the `johnsmith!` one, then you can link the old `john93747!` to `johnsmith!`. 
+But not only organizations can link accounts. Also, regular users could link their accounts. So if you don't use that fancy `john93747!` anymore because you prefer the `johnsmith!` one, then you can link the old `john93747!` to `johnsmith!`. 
 
 ## How to link accounts?
 From a user perspective, a way to link personal accounts could be this:
@@ -39,7 +39,7 @@ john@dev$ ./bm-client message compose -f john! --as john@acme! -t someone! -s "R
 If `john!` wants to send a message as `john@acme!` then the client needs to set appropriate headers so the message will appear as coming from `john@acme!`.
 - The client will use the private key of `john!` to encrypt the message
 - It will check that the `--as` parameter is given so it will query the resolver for that address
-- If the address is linked to `john!` then it will set the header as from `john@acme!` *Should we set a new `SignedByType`?*
+If the address is linked to `john!`, it will set the header as from `john@acme!` *Should we set a new `SignedByType`?*
 - When `someone!` receives the message, it will see that it's coming from a linked account so it will use the linked account public key to decrypt it
 
 ## Questions that arise
@@ -66,17 +66,17 @@ If `john!` wants to send a message as `john@acme!` then the client needs to set 
 
 - what happens when the organization links the account to other users? old messages sent by the original user won't be able to be decrypted by the recipients since they can't access the old public key
   
-  Old keys must be available to verify the `client signature` that is sent with a message. To authenticate a message, these old public key must be available. To do this, we can add the public key of the sender to the message catalog (we already do this). This however, does not help authentication, because we still do not know for sure if the key is from the actual user that has send the email (anyone could generated a keypair and send the message through their own server system). In order to verify authenticity, the recipient can check with the keyresolver if the key in the message actually belongs to the user (see below).
+  Old keys must be available to verify the `client signature` that is sent with a message. To authenticate a message, these old public key must be available. To do this, we can add the public key of the sender to the message catalog (we already do this). This however, does not help authentication, because we still do not know for sure if the key is from the actual user that has send the email (anyone could generated a keypair and send the message through their own server system). To verify authenticity, the recipient can check with the keyresolver if the message's key belongs to the user (see below).
 
 
 
 ## Resolving old keys
-The key resolver does not store old keys but only the current key that is being used for receiving mail. In order to check authenticity, the key resolver is used as OOB information for checking the client signature in messages. When a user rotates their key, the old key is not found anymore on the key resolver, making verification of the client signature impossible.
+The key resolver does not store old keys but only the current key used for receiving mail. To check authenticity, the key resolver is used as OOB information for checking the client signature in messages. When a user rotates their key, the old key is not found anymore on the key resolver, making verification of the client signature impossible.
 
 We solve this by sending the public key with the message. This already happens. To authenticate that it really is the sending user that has this key, we can ask the key resolver if the key is known for that user:
 
       https://resolver.bitmaelum.com/account/<address>/<sha256 fingerprint>
 
-this will return either a exist (204) or not found (404) response. This way, we can detect if a user has held a given public key, but we cannot query any keys as they are not available (anymore) on the resolver.
+This will return either a exist (204) or not found (404) response. This way, we can detect if a user has held a given public key, but we cannot query any keys as they are not available (anymore) on the resolver.
 
 Any key rotation on the key resolver will add the hash-fingerprint tuple to the key history.
