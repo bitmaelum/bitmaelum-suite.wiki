@@ -1,9 +1,9 @@
-In order to minimise the friction when creating organisation accounts we can enforce that the organisation accounts are actually linked accounts to a personal one. This way it will be easier to set them up and the organisation will have the ability to remove the access to it or move it at any time. They also will allow to link personal accounts in case you don't use an old account anymore or because you want to.
+In order to minimize the friction when creating organization accounts, we can enforce that the organization accounts are actually linked accounts to a personal one. This way it will be easier to set them up and the organization will have the ability to remove the access to it or move it at any time. They also will allow linking personal accounts in case you don't use an old account anymore or because you want to.
 
 ## What is a linked account?
-A linked account will be basically an account that is associated to another account. When we link `john@acme!` to `john!` all messages sent to `john@acme!` will actually be sent to `john!`. Also `john!` could send messages as if they were coming from `john@acme!`. Basically a new `redirect` field will be added to the resolver.
+A linked account will be basically an account that is associated to another account. When we link `john@acme!` to `john!` all messages sent to `john@acme!` will actually be sent to `john!`. Also `john!` could send messages as if they were coming from `john@acme!`. Basically, a new `redirect` field will be added to the resolver.
 
-But not only organisations can link accounts. Also regular users could link their accounts. So if you don't use anymore that fancy `john93747!` because you prefer the `johnsmith!` one, then you can link the old `john93747!` to `johnsmith!`. 
+But not only organizations can link accounts. Also regular users could link their accounts. So if you don't use anymore that fancy `john93747!` because you prefer the `johnsmith!` one, then you can link the old `john93747!` to `johnsmith!`. 
 
 ## How to link accounts?
 From a user perspective, a way to link personal accounts could be this:
@@ -11,13 +11,13 @@ From a user perspective, a way to link personal accounts could be this:
 john@dev$ ./bm-client link -a john93747! -t johnsmith!
 john@dev$ ./bm-client unlink -a john93747!
 ```
-or this one, for organisations
+or this one, for organizations
 ```
 john@dev$ ./bm-client organisation account create -a john@acme! -t john!
 john@dev$ ./bm-client organisation account link -a john@acme! -t jane!
 john@dev$ ./bm-client organisation account delete -a john@acme!
 ```
-Please note that organisation accounts will always be linked accounts, so `routing_id` will be empty.
+Please note that organization accounts will always be linked accounts, so `routing_id` will be empty.
 
 When you link an account you basically set a new `redirect` field to the resolver pointing to the recipient hash.
 
@@ -25,7 +25,7 @@ When you link an account you basically set a new `redirect` field to the resolve
 ```
 john@dev$ ./bm-client message compose -f someone! -t john@acme! -s "Testing linked accounts" -b "default,Hello!"
 ```
-- When someone send a message to `john@acme!` their client will query for that address on the resolver. 
+- When someone sends a message to `john@acme!` their client will query for that address on the resolver. 
 - The new `redirect` field will be pointing to the hash of `john!`.
 - Your client will query the new hash
 - It will use the `public_key` to encrypt the message and send it
@@ -44,14 +44,39 @@ If `john!` wants to send a message as `john@acme!` then the client needs to set 
 
 ## Questions that arise
 ### Pros
-- no complex organisation stuff anymore on servers (invite tokens, whitelists of organisations etc)
-- no key checks for organisations when trying to delete keys
-- a good cleanup of the key resolver with the organisational parts (i'm not sure if we need to send both parts anymore)
-- we can easily remove a user from an organisation
+- no complex organization stuff anymore on servers (invite tokens, whitelists of organizations, etc)
+- no key checks for organizations when trying to delete keys
+- a good cleanup of the key resolver with the organizational parts (I'm not sure if we need to send both parts anymore)
+- we can easily remove a user from an organization
 
 ### Cons
 - extra complexity in setting up the symlinking (we need to have extra fields like `redirect = <sha>` and do an extra lookup in the key resolver..  but that transparent for the user
+
 - what about symlink to symlink?
-- what about symlink loop  (a to b to c to a)
-> We should follow redirects up to a maximum of nested redirects (5?) and check if there is a loop
-- **what happen when the organisation links the account to other user? old messages sent by the original user won't be able to be decrypted by the recipients since they can't access the old public key...**
+  
+  This should not be a problem, but we need to consider the following few issues below:
+
+- what about the symlink loop  (a to b to c to a)
+
+  This should be detected when creating a symlink by the resolver. If a loop is found, the symlink may not be created.
+
+- We should follow redirects up to a maximum of nested redirects (5?) and check if there is a loop
+
+  This should be done transparently on the key-resolver as well. It will redirect up to a certain level.
+
+- what happens when the organization links the account to other users? old messages sent by the original user won't be able to be decrypted by the recipients since they can't access the old public key
+  
+  Old keys must be available to verify the `client signature` that is sent with a message. To authenticate a message, these old public key must be available. To do this, we can add the public key of the sender to the message catalog (we already do this). This however, does not help authentication, because we still do not know for sure if the key is from the actual user that has send the email (anyone could generated a keypair and send the message through their own server system). In order to verify authenticity, the recipient can check with the keyresolver if the key in the message actually belongs to the user (see below).
+
+
+
+## Resolving old keys
+The key resolver does not store old keys but only the current key that is being used for receiving mail. In order to check authenticity, the key resolver is used as OOB information for checking the client signature in messages. When a user rotates their key, the old key is not found anymore on the key resolver, making verification of the client signature impossible.
+
+We solve this by sending the public key with the message. This already happens. To authenticate that it really is the sending user that has this key, we can ask the key resolver if the key is known for that user:
+
+      https://resolver.bitmaelum.com/account/<address>/<sha256 fingerprint>
+
+this will return either a exist (204) or not found (404) response. This way, we can detect if a user has held a given public key, but we cannot query any keys as they are not available (anymore) on the resolver.
+
+Any key rotation on the key resolver will add the hash-fingerprint tuple to the key history.
