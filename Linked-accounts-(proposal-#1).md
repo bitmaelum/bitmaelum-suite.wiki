@@ -52,21 +52,21 @@ If the address is linked to `john!`, it will set the header as from `john@acme!`
 ### Cons
 - extra complexity in setting up the symlinking (we need to have extra fields like `redirect = <sha>` and do an extra lookup in the key resolver..  but that transparent for the user
 
-- what about symlink to symlink?
+- what about symlink to symlink? 
   
-  This should not be a problem, but we need to consider the following few issues below:
+  Solved: This should not be a problem, but we need to consider the following few issues below:
 
 - what about the symlink loop  (a to b to c to a)
 
-  This should be detected when creating a symlink by the resolver. If a loop is found, the symlink may not be created.
+  Solved: This should be detected when creating a symlink by the resolver. If a loop is found, the symlink may not be created.
 
 - We should follow redirects up to a maximum of nested redirects (5?) and check if there is a loop
 
-  This should be done transparently on the key-resolver as well. It will redirect up to a certain level.
+  Solved: This should be done transparently on the key-resolver as well. It will redirect up to a certain level.
 
 - what happens when the organization links the account to other users? old messages sent by the original user won't be able to be decrypted by the recipients since they can't access the old public key
   
-  Old keys must be available to verify the `client signature` that is sent with a message. To authenticate a message, these old public key must be available. To do this, we can add the public key of the sender to the message catalog (we already do this). This however, does not help authentication, because we still do not know for sure if the key is from the actual user that has send the email (anyone could generated a keypair and send the message through their own server system). To verify authenticity, the recipient can check with the keyresolver if the message's key belongs to the user (see below).
+  Solved: Old keys must be available to verify the `client signature` that is sent with a message. To authenticate a message, these old public key must be available. To do this, we can add the public key of the sender to the message catalog (we already do this). This, however, does not help authentication, because we still do not know for sure if the key is from the actual user that has sent the email (anyone could generate a keypair and send the message through their own server system). To verify authenticity, the recipient can check with the key resolver if the message's key belongs to the user (see below).
 
 
 
