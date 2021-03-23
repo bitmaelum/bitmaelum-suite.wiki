@@ -71,12 +71,18 @@ If the address is linked to `john!`, it will set the header as from `john@acme!`
 
 
 ## Resolving old keys
-The key resolver does not store old keys but only the current key used for receiving mail. To check authenticity, the key resolver is used as OOB information for checking the client signature in messages. When a user rotates their key, the old key is not found anymore on the key resolver, making verification of the client signature impossible.
+~~The key resolver does not store old keys but only the current key used for receiving mail. To check authenticity, the key resolver is used as OOB information for checking the client signature in messages. When a user rotates their key, the old key is not found anymore on the key resolver, making verification of the client signature impossible.~~
 
-We solve this by sending the public key with the message. This already happens. To authenticate that it really is the sending user that has this key, we can ask the key resolver if the key is known for that user:
+~~We solve this by sending the public key with the message. This already happens. To authenticate that it really is the sending user that has this key, we can ask the key resolver if the key is known for that user:~~
 
       https://resolver.bitmaelum.com/account/<address>/<sha256 fingerprint>
 
-This will return either a exist (204) or not found (404) response. This way, we can detect if a user has held a given public key, but we cannot query any keys as they are not available (anymore) on the resolver.
+~~This will return either a exist (204) or not found (404) response. This way, we can detect if a user has held a given public key, but we cannot query any keys as they are not available (anymore) on the resolver.~~
 
-Any key rotation on the key resolver will add the hash-fingerprint tuple to the key history.
+~~Any key rotation on the key resolver will add the hash-fingerprint tuple to the key history.~~
+
+We store the history of old keys onto the key-resolver. So when you query a fingerprint on the resolver for a certain account, it can tell you if that was actually a key in the past.
+
+This way, we can make sure that messages can be read even when the key is not valid anymore (because the symlink has changed, or the key has just rotated or any other situation).
+
+We send the fingerprint of the CURRENT key inside a message. This is the key we need to check authenticity against.
