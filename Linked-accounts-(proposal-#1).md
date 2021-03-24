@@ -3,14 +3,19 @@ To minimize the friction when creating organization accounts, we can enforce tha
 ## What is a linked account?
 A linked account will be basically an account that is associated with another account. When we link `john@acme!` to `john!` all messages sent to `john@acme!` will actually be sent to `john!`. Also, `john!` could send messages as if they were coming from `john@acme!`. Basically, a new `redirect` field will be added to the resolver.
 
-But not only organizations can link accounts. Also, regular users could link their accounts. So if you don't use that fancy `john93747!` anymore because you prefer the `johnsmith!` one, then you can link the old `john93747!` to `johnsmith!`. 
+But not only organizations can link accounts, but also regular users could link their accounts.
 
 ## How to link accounts?
+
 From a user perspective, a way to link personal accounts could be this:
 ```
-john@dev$ ./bm-client link -a john93747! -t johnsmith!
-john@dev$ ./bm-client unlink -a john93747!
+john@dev$ ./bm-client account link --account src! --to dst!
+john@dev$ ./bm-client account unlink --account src!
 ```
+
+You need to have access to the private key of `src!`.. but you don't need access to the private key of `dst!`. This means you can link to EVERY address possible if you like.
+
+
 or this one, for organizations
 ```
 john@dev$ ./bm-client organisation account create -a john@acme! -t john!
