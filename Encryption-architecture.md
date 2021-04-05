@@ -38,6 +38,9 @@ Then, we first check the HMAC to see if it matches the given data-block in the v
 Next, we derive the AES the same way as when encrypting the container with the known salt. Then we stream the data through the AES decryptor which returns the plaintext of the vault.
 
 
+***
+
+
 # Message format
 
 A message consists of at least two files: a header file, and a catalog. The header file consists of information for routing a message, to check its validity and contains an encrypted key for the recipient. A catalog consists of fully encrypted data and can only be decrypted with the decrypted key found in the header. Losing the header will result in not being able to decrypt the message again.
@@ -84,6 +87,11 @@ Because each block is encrypted with a random key/iv, it means that the same blo
 It's possible that a message has multiple recipients. In these cases, there is still just one catalog, and one or more blocks, but a different header for each recipient. Each header contains the same decryption key but encrypted with the recipients public key. There is no header that contains multiple decryption keys.
 
 
+***
+
 
 # Communication
 
+Communication between client/server and server/server will ALWAYS take place over an HTTPS (HTTP over TLS) channel. TLS 1.3 or higher should be accepted, but not any lower. 
+
+Any authenticated communication between a client and server takes place with JWT bearer tokens. These tokens are signed with the user accounts private key.
