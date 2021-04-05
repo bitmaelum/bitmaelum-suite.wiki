@@ -95,3 +95,16 @@ It's possible that a message has multiple recipients. In these cases, there is s
 Communication between client/server and server/server will ALWAYS take place over an HTTPS (HTTP over TLS) channel. TLS 1.3 or higher should be accepted, but not any lower. 
 
 Any authenticated communication between a client and server takes place with JWT bearer tokens. These tokens are signed with the user accounts private key.
+
+***
+
+# Store
+
+An upcoming feature of BitMaelum is the encrypted store. 
+
+
+***
+
+# Miscellaneous
+
+Because we should allow BitMaelum to use different (better) keys in the future, we do not pin ourselves to a specific key. For this to work we have encapsulated all key functionality in the `bmcrypto` package. Here we can generate different key types and have generic functionality for encryption and signing. Pretty much no functionality in BitMaelum knowns about the actual implementation of keys.
