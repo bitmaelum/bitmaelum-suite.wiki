@@ -31,6 +31,12 @@ HMAC is the SHA256 hmac of the ciphertext, secured with a user's passphrase. Thi
 ### Generating the AES key:
 We generate the AES key by passing the user's passphrase through a pbkdf2 derivation function with 100002 iterations, the salt and using a sha256 hash function.
 
+## decrypting the container
+First, we check if the actual data is of the correct type (`vault`) and a version we support.
+Then, we first check the HMAC to see if it matches the given data-block in the vault. If this fails, we must assume tampering with the data and should not encrypt the data.
+
+Next, we derive the AES the same way as when encrypting the container with the known salt. Then we stream the data through the AES decryptor which returns the plaintext of the vault.
+
 
 # Message
 
