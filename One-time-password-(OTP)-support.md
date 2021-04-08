@@ -3,6 +3,7 @@ BitMaelum supports OneTimePassword / single sign-on systems. This means you can 
 [[img/login.png]]
 
 
+
 # Prerequisites
 Before a website can offer BitMaelum OTP, it must generate a keypair and expose the public key. This key is used for exchanging secrets between the BitMaelum client generating the OTP and the website. The key itself is exposed through DNS, it a TXT record called `_bitmaelum`. This allows any client to easily fetch the public key from the website.
 
