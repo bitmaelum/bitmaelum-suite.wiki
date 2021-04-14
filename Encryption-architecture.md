@@ -105,6 +105,15 @@ An upcoming feature of BitMaelum is the encrypted store.
 
 ***
 
+# OTP 
+
+OTP allows users to log in to sites with just a single code that changes every 30 seconds.
+
+OTP uses a key exchange on ECDSA/ED25519 keys to do a key exchange (ED25519 keys are converted to X25519 before we can do the key exchange).
+From this point, we hash a 30-second time interval + secret code through sha256 and retrieve an OTP code from this code.
+
+***
+
 # Miscellaneous
 
 Because we should allow BitMaelum to use different (better) keys in the future, we do not pin ourselves to a specific key. For this to work we have encapsulated all key functionality in the `bmcrypto` package. Here we can generate different key types and have generic functionality for encryption and signing. Pretty much no functionality in BitMaelum knowns about the actual implementation of keys.
